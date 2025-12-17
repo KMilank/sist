@@ -1,0 +1,4149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akuapem Rural Bank - Digital Banking</title>
+
+    <style>
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --deep-blue: #001f3f;
+    --sea-blue: #00a8cc;
+    --white: #ffffff;
+    --light-blue: #e6f3f8;
+    --medium-blue: #0074a6;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+        
+
+       
+
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+        }
+
+        
+
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid #ddd;
+            padding: 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--deep-blue);
+        }
+
+        .view-selector {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            background: var(--white);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--deep-blue);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: auto;
+        }
+
+        .view-container {
+            background: var(--white);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            height: 100%;
+            max-height: 800px;
+        }
+
+        /* Settings warning */
+        .settings-warning {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: #fff4e5;
+            border-left: 4px solid #ffb020;
+            color: #6b3f00;
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        .settings-warning i {
+            font-size: 1.15rem;
+            margin-top: 2px;
+            color: #ff8c00;
+        }
+
+        /* Emergency contact */
+        .emergency-contact {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: #e9f8f0;
+            border-left: 4px solid #00b159;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            color: #054d2b;
+        }
+
+        .emergency-contact i { color: #25D366; font-size: 1.2rem; }
+        .emergency-contact a { color: #054d2b; font-weight:600; text-decoration: none; }
+
+        /* Color selector swatches */
+        .color-palette { display:flex; gap:10px; align-items:center; margin-bottom:12px; }
+        .color-swatch { width:42px; height:28px; border-radius:6px; border:2px solid transparent; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+        .color-swatch.selected { outline:3px solid rgba(0,0,0,0.06); transform:translateY(-2px); }
+        .swatch-blue { background: linear-gradient(90deg, #001f3f, #00a8cc); }
+        .swatch-green { background: linear-gradient(90deg, #004d26, #00b159); }
+
+        .customer-view {
+            width: 384px;
+        }
+
+        .staff-view {
+            width: 100%;
+            max-width: 1280px;
+        }
+
+        /* Login View */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: var(--white);
+        }
+
+        .login-header {
+            background: linear-gradient(to bottom, var(--deep-blue), var(--medium-blue));
+            padding: 2rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .login-header h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .login-body {
+            flex: 1;
+            padding: 1.5rem;
+        }
+
+        .login-body h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--sea-blue);
+            box-shadow: 0 0 0 2px rgba(0, 168, 204, 0.2);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--sea-blue);
+            color: var(--white);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--medium-blue);
+        }
+
+        .btn-outline {
+            width: 100%;
+            background: transparent;
+            color: var(--sea-blue);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: 2px solid var(--sea-blue);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--light-blue);
+        }
+
+        .link {
+            color: var(--sea-blue);
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .login-footer {
+            padding: 1rem;
+            background: #f9fafb;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* Home View */
+        .home-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: #f9fafb;
+        }
+
+        .home-header {
+            background: linear-gradient(to right, var(--deep-blue), var(--medium-blue));
+            padding: 1.5rem;
+            color: var(--white);
+        }
+
+        .home-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .home-header h1 {
+            font-size: 1.125rem;
+            font-weight: bold;
+        }
+
+        .balance-card {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+
+        .balance-card p {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 0.25rem;
+        }
+
+        .balance-card h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+        }
+
+        .balance-card .account {
+            font-size: 0.75rem;
+            opacity: 0.75;
+            margin-top: 0.5rem;
+        }
+
+        .home-body {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-btn {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-icon {
+            color: var(--sea-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.75rem;
+        }
+
+        .action-btn p {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 0.875rem;
+        }
+
+        .transactions-card {
+            background: var(--white);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .transactions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .transactions-header h3 {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .transactions-header a {
+            color: var(--sea-blue);
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-desc {
+            font-weight: 500;
+            color: #1f2937;
+            font-size: 0.875rem;
+        }
+
+        .transaction-date {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .transaction-amount.positive {
+            color: #059669;
+        }
+
+        .bottom-nav {
+            background: var(--white);
+            border-top: 1px solid #e5e7eb;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .nav-items {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af;
+            font-size: 0.75rem;
+        }
+
+        .nav-item.active {
+            color: var(--sea-blue);
+        }
+
+        .nav-item span {
+            margin-top: 0.25rem;
+        }
+
+        /* Transfer View */
+        .transfer-container, .bills-container, .loans-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: #f9fafb;
+        }
+
+        .page-header {
+            background: var(--deep-blue);
+            padding: 1rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.125rem;
+            font-weight: bold;
+        }
+
+        .page-body {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .method-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: left;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .method-btn.selected {
+            border: 2px solid var(--sea-blue);
+            background: var(--light-blue);
+        }
+
+        .method-btn:not(.selected) {
+            border: 1px solid #d1d5db;
+            background: var(--white);
+        }
+
+        .method-btn:not(.selected):hover {
+            border-color: var(--sea-blue);
+        }
+
+        .method-btn p:first-child {
+            font-weight: 600;
+            color: var(--deep-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .method-btn p:last-child {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .page-footer {
+            padding: 1rem;
+            background: var(--white);
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* Bills View */
+        .bills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .bill-btn {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+            text-align: center;
+        }
+
+        .bill-btn:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .bill-icon {
+            width: 3rem;
+            height: 3rem;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            color: var(--sea-blue);
+            font-size: 1.5rem;
+        }
+
+        .bill-btn p:first-child {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 0.875rem;
+        }
+
+        .bill-btn p:last-child {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* Staff Views */
+        .staff-container {
+            display: flex;
+            height: 100%;
+            background: #f9fafb;
+        }
+
+        .sidebar {
+            width: 16rem;
+            background: var(--deep-blue);
+            color: var(--white);
+            padding: 1.5rem;
+        }
+
+        .sidebar h1 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-menu-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .nav-menu-btn:hover,
+        .nav-menu-btn.active {
+            background: var(--medium-blue);
+        }
+
+        .staff-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .staff-header {
+            background: var(--white);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-input {
+            width: 24rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 2rem;
+            height: 2rem;
+            background: var(--sea-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .staff-content {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .staff-content h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-card p {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .stat-card .change {
+            font-size: 0.75rem;
+            color: #059669;
+            margin-top: 0.25rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .content-card {
+            background: var(--white);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+        }
+
+        .content-card h3 {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .table-container {
+            background: var(--white);
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+        }
+
+        .table-header {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table-filters {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .table-filters input,
+        .table-filters select {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        thead {
+            background: #f9fafb;
+        }
+
+        th {
+            padding: 0.75rem 1.5rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            color: #374151;
+        }
+
+        .status-badge {
+            background: #d1fae5;
+            color: #065f46;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .action-link {
+            color: var(--sea-blue);
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .action-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-success {
+            background: #059669;
+            color: var(--white);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: var(--white);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-secondary {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+
+        .loan-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item label {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .detail-item p {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .assessment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .assessment-card {
+            background: #f9fafb;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .assessment-card p:first-child {
+            font-size: 0.75rem;
+            color: #4b5563;
+            margin-bottom: 0.25rem;
+        }
+
+        .assessment-card p:last-child {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .assessment-card .score {
+            color: #059669;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-buttons button {
+            flex: 1;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Bill Payment Form Styles */
+        .bill-payment-form {
+            background: var(--white);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .bill-payment-form h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .payment-gateway-info {
+            background: var(--light-blue);
+            border: 1px solid var(--sea-blue);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .payment-gateway-info p {
+            color: var(--deep-blue);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .confirmation-code-input {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 0.5rem;
+            padding: 1rem;
+            border: 2px solid var(--sea-blue);
+            border-radius: 0.5rem;
+            width: 100%;
+            max-width: 300px;
+            margin: 1rem auto;
+        }
+
+        .receipt-container {
+            background: var(--white);
+            border: 2px solid var(--sea-blue);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px solid var(--sea-blue);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .receipt-header h2 {
+            color: var(--deep-blue);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .receipt-details {
+            display: grid;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .receipt-row:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--deep-blue);
+        }
+
+        .receipt-code {
+            background: var(--light-blue);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .receipt-code h4 {
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .receipt-code .code {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--sea-blue);
+            letter-spacing: 0.25rem;
+            font-family: monospace;
+        }
+
+        .gateway-redirect-btn {
+            background: var(--sea-blue);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin: 1rem 0;
+            transition: background 0.2s;
+        }
+
+        .gateway-redirect-btn:hover {
+            background: var(--medium-blue);
+        }
+
+        .gateway-redirect-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Icons */
+        .icon {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            stroke-width: 2;
+            stroke: currentColor;
+            fill: none;
+        }
+        /* Enhanced Bill Cards with App Links */
+        .bills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .bill-card {
+            background: var(--white);
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bill-card:hover {
+            border-color: var(--sea-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 168, 204, 0.1);
+        }
+
+        .bill-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-link-btn {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid #d1d5db;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .app-link-btn:hover {
+            background: var(--sea-blue);
+            color: var(--white);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 168, 204, 0.2);
+        }
+
+        /* iOS App Links for Apple Users */
+        .ios-link {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 0.4rem 0.6rem;
+            border-radius: 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid #d1d5db;
+            margin-top: 0.5rem;
+        }
+
+        .ios-link:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* App Links Container */
+        .app-links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Alternative Payment Instructions */
+        .alternative-payment {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .alternative-payment h4 {
+            color: var(--deep-blue);
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .payment-method {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .payment-method:hover {
+            border-color: var(--sea-blue);
+            transform: translateY(-2px);
+        }
+
+        .payment-method-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-method-title {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 0.875rem;
+        }
+
+        .payment-method-desc {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+
+        /* Transfer Form Styles */
+        .network-btn {
+            padding: 0.75rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.5rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .network-btn:hover {
+            border-color: var(--sea-blue);
+            transform: translateY(-1px);
+        }
+
+        .network-btn.selected {
+            border-color: var(--sea-blue);
+            background: var(--light-blue);
+        }
+
+        /* Form Validation Styles */
+        .input-error {
+            border-color: #dc2626 !important;
+        }
+
+        .error-message {
+            color: #dc2626;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Registration / Multi-step form styles */
+        .progress-bar { padding: 0.75rem 0; }
+        .progress-steps { display:flex; gap:0.5rem; align-items:center; }
+        .step { display:flex; align-items:center; gap:0.5rem; color:#9ca3af; }
+        .step.active .step-circle, .step.completed .step-circle { background: var(--sea-blue); color: white; }
+        .step-circle { width:32px; height:32px; border-radius:50%; background:#e5e7eb; display:flex; align-items:center; justify-content:center; font-weight:700; }
+        .step-label { font-size:0.875rem; color:#374151; }
+
+        .form-step { padding: 1rem; background: #ffffff; border-radius: 0.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+        .form-row { display:flex; gap:1rem; }
+        .form-group { flex:1; margin-bottom:1rem; }
+        .form-control, .form-input { width:100%; padding:0.75rem 0.75rem; border:1px solid #d1d5db; border-radius:0.5rem; font-size:1rem; }
+        .input-with-icon { position:relative; }
+        .input-with-icon i { position:absolute; left:0.75rem; top:50%; transform:translateY(-50%); color:#9ca3af; }
+        .input-with-icon input { padding-left:2.5rem; }
+
+        .password-strength { margin-top:0.5rem; }
+        .strength-bar { background:#e5e7eb; height:8px; border-radius:999px; overflow:hidden; }
+        .strength-fill { height:100%; width:0%; background:linear-gradient(90deg,#f59e0b,#10b981); transition:width 0.2s; }
+
+        .checkbox-group { display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem; }
+
+        .registration-scroll { max-height: 360px; overflow:auto; padding-right: 8px; }
+        .optional-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.25s ease; }
+        .registration-scroll.show-optional .optional-details { max-height: 600px; padding-top: 0.75rem; }
+
+        .otp-input { width:40px; height:40px; text-align:center; border:1px solid #d1d5db; border-radius:6px; margin-right:0.5rem; }
+
+
+        /* Transfer Success Styles */
+        .transfer-success {
+            background: #d1fae5;
+            border: 1px solid #10b981;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .transfer-success h4 {
+            color: #065f46;
+            margin-bottom: 0.5rem;
+        }
+
+        .transfer-details {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .transfer-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .transfer-detail-row:last-child {
+            border-bottom: none;
+            font-weight: 600;
+        }
+        /* App Link Styles */
+        .app-link-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .app-link-card:hover {
+            border-color: var(--sea-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 168, 204, 0.1);
+        }
+
+        .app-store-link {
+            display: block;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 0.375rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid #d1d5db;
+        }
+
+        .app-store-link:hover {
+            background: var(--sea-blue);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .app-store-link.android {
+            background: #34d399;
+            color: white;
+            border-color: #10b981;
+        }
+
+        .app-store-link.ios {
+            background: #3b82f6;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        /* Amount Validation */
+        .amount-valid {
+            border-color: #10b981 !important;
+            background-color: #f0fdf4 !important;
+        }
+
+        .amount-invalid {
+            border-color: #dc2626 !important;
+            background-color: #fef2f2 !important;
+        }
+        /* Mobile Number Validation Styles */
+        .mobile-valid {
+            border-color: #10b981 !important;
+            background-color: #f0fdf4 !important;
+        }
+
+        .mobile-invalid {
+            border-color: #dc2626 !important;
+            background-color: #fef2f2 !important;
+        }
+
+        /* App Links Container */
+        .app-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .app-link-box {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .app-link-box:hover {
+            border-color: var(--sea-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 168, 204, 0.1);
+        }
+
+        .app-link-title {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .app-link-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .app-download-btn {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+            transition: all 0.2s ease;
+        }
+
+        .app-download-btn.android {
+            background: #34d399;
+            color: white;
+            border: 1px solid #10b981;
+        }
+
+        .app-download-btn.android:hover {
+            background: #10b981;
+            transform: translateY(-1px);
+        }
+
+        .app-download-btn.ios {
+            background: #3b82f6;
+            color: white;
+            border: 1px solid #2563eb;
+        }
+
+        .app-download-btn.ios:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .open-app-btn {
+            background: var(--sea-blue);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .open-app-btn:hover {
+            background: var(--medium-blue);
+            transform: translateY(-1px);
+        }
+
+        .open-app-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+    <!-- Registration styles appended -->
+    <style>
+        /* Begin blended registration CSS (from provided template) */
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57cc99;
+            --accent-color: #ff9f1c;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+        }
+
+        .register-container {
+            max-width: 520px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            margin: 0 auto;
+        }
+
+        .register-header {
+            background: linear-gradient(135deg, var(--primary-color), #0d3d52);
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .logo { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:12px; }
+        .logo-icon { width:36px; height:36px; background: rgba(255,255,255,0.12); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.25rem; }
+        .logo-text { font-size:1.4rem; font-weight:700; }
+        .logo-text span { color: var(--accent-color); }
+
+        .register-form { padding: 28px; }
+        .progress-bar { margin-bottom: 20px; }
+        .progress-steps { display:flex; justify-content:space-between; position:relative; }
+        .progress-steps::before { content:''; position:absolute; top:14px; left:0; right:0; height:2px; background:#e0e0e0; z-index:1; }
+        .step { position:relative; z-index:2; text-align:center; flex:1; }
+        .step-circle { width:30px; height:30px; border-radius:50%; background:#e0e0e0; color:#666; display:flex; align-items:center; justify-content:center; margin:0 auto 8px; font-weight:bold; }
+        .step.active .step-circle { background:var(--primary-color); color:white; }
+        .step.completed .step-circle { background:var(--secondary-color); color:white; }
+        .step-label { font-size:0.8rem; color:var(--gray-color); }
+
+        .form-step { display:none; }
+        .form-step.active { display:block; animation:fadeIn 0.45s; }
+        @keyframes fadeIn { from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;} }
+
+        .form-group { margin-bottom:18px; }
+        .form-group label { display:block; margin-bottom:8px; color:var(--dark-color); font-weight:600; }
+        .input-with-icon { position:relative; }
+        .input-with-icon i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--primary-color); }
+        .form-control { width:100%; padding:12px 12px 12px 44px; border:2px solid #e0e0e0; border-radius:10px; font-size:1rem; }
+        .form-control:focus { outline:none; border-color:var(--primary-color); box-shadow:0 0 0 6px rgba(26,95,122,0.06); }
+        .form-actions { display:flex; gap:12px; margin-top:18px; }
+        .btn { padding:12px 20px; border:none; border-radius:10px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+        .btn-primary { background:var(--primary-color); color:white; }
+        .btn-outline { background:transparent; border:2px solid var(--primary-color); color:var(--primary-color); }
+
+        .verification-message { display:none; background:#d4edda; color:#155724; padding:12px; border-radius:10px; margin-bottom:12px; border:1px solid #c3e6cb; }
+
+        @media (max-width:768px){ .register-container{max-width:100%;}.register-form{padding:20px;} .form-actions{flex-direction:column;} }
+
+        /* Scrollable registration area */
+        .register-scroll { max-height: 420px; overflow-y: auto; padding-right: 8px; scroll-behavior: smooth; }
+        .scroll-hint { text-align:center; font-size:0.85rem; color:var(--gray-color); padding:6px 0; background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0)); position:sticky; top:0; z-index:5; }
+        .scroll-hint.hidden { display:none; }
+
+        /* Keep action buttons visible while scrolling fields */
+        .register-scroll .form-actions { position: sticky; bottom: 0; background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9)); padding-top: 10px; z-index: 10; }
+
+        /* End blended registration CSS */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Akuapem Rural Bank - Wireframe Navigator</h1>
+                <select id="viewSelector" class="view-selector">
+                    <optgroup label="Customer Mobile App">
+                        <option value="customer-register">Create Account</option>
+                        <option value="customer-login">Login</option>
+                        <option value="customer-home" selected>Home Dashboard</option>
+                        <option value="customer-transfer">Money Transfer</option>
+                        <option value="customer-bills">Bill Payments</option>
+                        <option value="customer-loans">Loan Services</option>
+                    </optgroup>
+                    <optgroup label="Staff Web Portal">
+                        <option value="staff-dashboard">Dashboard</option>
+                        <option value="staff-customers">Customer Management</option>
+                        <option value="staff-loans">Loan Processing</option>
+                    </optgroup>
+                </select>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div id="viewContainer" class="view-container customer-view">
+                <!-- Views will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentView = 'customer-home';
+        let showPassword = false;
+        let registrationStep = 1;
+        let otpTimer = null;
+        let otpTimeLeft = 120;
+
+        const views = {
+            'customer-login': `
+                <div class="login-container">
+                    <div class="login-header">
+                        <h1>AKUAPEM RURAL BANK</h1>
+                        <p>Digital Banking Platform</p>
+                    </div>
+                    <div class="login-body">
+                        <h2>Welcome Back</h2>
+                        <div class="form-group">
+                            <label class="form-label">Account Number / Phone / Email</label>
+                            <input type="text" id="loginIdentifier" class="form-input" placeholder="Enter your account number, phone or email">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="loginPassword" class="form-input password-field" placeholder="Enter your password">
+                                <button class="password-toggle" onclick="togglePassword()">👁️</button>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="handleLogin()">Login</button>
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <a href="#" class="link" onclick="showForgotPassword()">Forgot Password?</a>
+                        </div>
+                        <div style="margin-top: 2rem; text-align: center;">
+                            <p style="color: #4b5563; font-size: 0.875rem; margin-bottom: 0.75rem;">New to digital banking?</p>
+                            <button class="btn-outline" onclick="changeView('customer-register')">Create Account</button>
+                        </div>
+                    </div>
+                    <div class="login-footer">
+                        Secured with TLS 1.3 Encryption
+                    </div>
+                </div>
+            `,
+
+            'customer-register': `
+                <div class="register-container">
+                    <div class="register-header">
+                        <div class="logo">
+                            <div class="logo-icon"> <i class="fas fa-university"></i> </div>
+                            <div class="logo-text">Akuapem<span>Digital</span></div>
+                        </div>
+                        <div class="header-text">
+                            <h1>Create Your Account</h1>
+                            <p>Join thousands of satisfied customers banking with us</p>
+                        </div>
+                    </div>
+
+                    <div class="register-form">
+                        <div class="register-scroll" id="registerScroll">
+                            <div class="scroll-hint" id="scrollHint">Scroll to see more details ↓ — <a href="#" onclick="reg_scrollToBottom(); return false;">Scroll to last</a></div>
+                        <div class="back-link">
+                            <a href="#" onclick="changeView('customer-login')"><i class="fas fa-arrow-left"></i> Back to Login</a>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-steps">
+                                <div class="step active" id="step1">
+                                    <div class="step-circle">1</div>
+                                    <div class="step-label">Personal Info</div>
+                                </div>
+                                <div class="step" id="step2">
+                                    <div class="step-circle">2</div>
+                                    <div class="step-label">Security</div>
+                                </div>
+                                <div class="step" id="step3">
+                                    <div class="step-circle">3</div>
+                                    <div class="step-label">Verification</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="verificationMessage" class="verification-message"><i class="fas fa-check-circle"></i> <span id="verificationText"></span></div>
+
+                        <form id="registerForm">
+                            <div class="form-step active" id="step1Form">
+                                <h3 style="margin-bottom: 20px; color: var(--dark-color);">Personal Information</h3>
+
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="firstName" class="form-control" placeholder="Enter your first name" required>
+                                    </div>
+                                    <div class="error-message" id="firstNameError"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="lastName" class="form-control" placeholder="Enter your last name" required>
+                                    </div>
+                                    <div class="error-message" id="lastNameError"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-envelope"></i>
+                                        <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+                                    </div>
+                                    <div class="error-message" id="emailError"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-phone"></i>
+                                        <input type="tel" id="phone" class="form-control" placeholder="+233 XX XXX XXXX" required>
+                                    </div>
+                                    <small style="color: var(--gray-color); font-size: 0.9rem;">We'll send you verification codes via SMS</small>
+                                    <div class="error-message" id="phoneError"></div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" onclick="reg_nextStep()" class="btn btn-primary">Next <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="form-step" id="step2Form">
+                                <h3 style="margin-bottom: 20px; color: var(--dark-color);">Account Security</h3>
+
+                                <div class="form-group">
+                                    <label for="password">Create Password</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" id="password" class="form-control" placeholder="Create a strong password" required oninput="reg_checkPasswordStrength()">
+                                    </div>
+                                    <div class="password-strength">
+                                        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                                        <div class="strength-text" id="strengthText">Password strength: Weak</div>
+                                    </div>
+                                    <div class="error-message" id="passwordError"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm Password</label>
+                                    <div class="input-with-icon"><i class="fas fa-lock"></i>
+                                        <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required>
+                                    </div>
+                                    <div class="error-message" id="confirmPasswordError"></div>
+                                </div>
+
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="agreeTerms" required>
+                                    <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+                                </div>
+
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="marketingOptIn">
+                                    <label for="marketingOptIn">I would like to receive updates and offers. (Check to reveal additional details)</label>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" onclick="reg_prevStep()" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back</button>
+                                    <button type="submit" class="btn btn-primary" id="registerBtn"><i class="fas fa-user-plus"></i> Create Account</button>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Verification -->
+                            <div class="form-step" id="step3Form">
+                                <h3 style="margin-bottom: 20px; color: var(--dark-color);">Email Verification</h3>
+                                
+                                <div class="verification-success" style="text-align: center; padding: 30px;">
+                                    <div style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 20px;">
+                                        <i class="fas fa-envelope-circle-check"></i>
+                                    </div>
+                                    
+                                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">Check Your Email!</h3>
+                                    
+                                    <p style="margin-bottom: 20px; color: var(--gray-color); line-height: 1.6;">
+                                        We've sent a verification link to <strong id="registeredEmail"></strong>. 
+                                        Please click the link in the email to verify your account and complete your registration.
+                                    </p>
+
+                                    <div style="background: #f0f9ff; border-left: 4px solid var(--primary-color); padding: 15px; margin: 20px 0; border-radius: 6px; text-align: left;">
+                                        <p style="margin: 0 0 10px 0; color: var(--dark-color); font-weight: 600;"><i class="fas fa-info-circle"></i> What to do:</p>
+                                        <ol style="margin: 0; padding-left: 20px; color: var(--gray-color); font-size: 0.9rem; line-height: 1.8;">
+                                            <li>Check your email inbox</li>
+                                            <li>Click the verification link (expires in 24 hours)</li>
+                                            <li>Your account will be immediately activated</li>
+                                            <li>You'll receive your account number via SMS</li>
+                                        </ol>
+                                    </div>
+
+                                    <div style="background: #fef3c7; border: 1px solid #fbbf24; padding: 12px; border-radius: 8px; margin: 16px 0;">
+                                        <p style="margin-bottom: 8px; color: #92400e;"><strong><i class="fas fa-lightbulb"></i> Tip:</strong></p>
+                                        <p style="margin: 0; color: #92400e; font-size: 0.9rem;">Check your spam/junk folder if you don't see the email within a few minutes.</p>
+                                    </div>
+                                    
+                                    <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 16px 0;">
+                                        <p style="margin-bottom: 10px;"><strong>Didn't receive the email?</strong></p>
+                                        <button onclick="reg_resendVerificationEmail()" class="btn btn-outline" style="width: auto; margin-right: 8px;">
+                                            <i class="fas fa-redo"></i> Resend Email
+                                        </button>
+                                        <button onclick="reg_changeEmail()" class="btn btn-outline" style="width: auto;">
+                                            <i class="fas fa-edit"></i> Change Email
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="form-actions" style="margin-top: 30px; display: flex; gap: 10px; justify-content: center;">
+                                        <button type="button" class="btn btn-outline" onclick="reg_reviewDetails()"><i class="fas fa-eye"></i> Review Details</button>
+                                        <a href="#" onclick="changeView('customer-login')" class="btn btn-primary">
+                                            <i class="fas fa-sign-in-alt"></i> Go to Login
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div style="height: 120px;"></div>
+
+                        <div class="login-link">Already have an account? <a href="#" onclick="changeView('customer-login')">Sign In</a></div>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            'customer-home': `
+                <div class="home-container">
+                    <div class="home-header">
+                        <div class="home-header-top">
+                            <h1>AKUAPEM RURAL BANK</h1>
+                            <span>🔔</span>
+                        </div>
+                        <div class="balance-card">
+                            <p>Total Balance</p>
+                            <h2>GH₵ 12,450.00</h2>
+                            <p class="account">Account: 1234567890</p>
+                        </div>
+                    </div>
+                    <div class="home-body">
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="changeView('customer-transfer')">
+                                <div class="action-icon">📤</div>
+                                <p>Transfer</p>
+                            </button>
+                            <button class="action-btn" onclick="changeView('customer-bills')">
+                                <div class="action-icon">📄</div>
+                                <p>Pay Bills</p>
+                            </button>
+                            <button class="action-btn" onclick="changeView('customer-loans')">
+                                <div class="action-icon">💳</div>
+                                <p>Loans</p>
+                            </button>
+                            <button class="action-btn">
+                                <div class="action-icon">📊</div>
+                                <p>Statements</p>
+                            </button>
+                        </div>
+                        <div class="transactions-card">
+                            <div class="transactions-header">
+                                <h3>Recent Transactions</h3>
+                                <a href="#">View All</a>
+                            </div>
+                            <div class="transaction-item">
+                                <div>
+                                    <p class="transaction-desc">ECG Bill Payment</p>
+                                    <p class="transaction-date">Dec 13</p>
+                                </div>
+                                <p class="transaction-amount">GH₵ -120.00</p>
+                            </div>
+                            <div class="transaction-item">
+                                <div>
+                                    <p class="transaction-desc">Salary Credit</p>
+                                    <p class="transaction-date">Dec 10</p>
+                                </div>
+                                <p class="transaction-amount positive">GH₵ +2,500.00</p>
+                            </div>
+                            <div class="transaction-item">
+                                <div>
+                                    <p class="transaction-desc">MTN Airtime</p>
+                                    <p class="transaction-date">Dec 9</p>
+                                </div>
+                                <p class="transaction-amount">GH₵ -50.00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom-nav">
+                        <div class="nav-items">
+                            <button id="navHome" class="nav-item active" onclick="changeView('customer-home')">
+                                <span>🏠</span>
+                                <span>Home</span>
+                            </button>
+                            <button id="navTransfer" class="nav-item" onclick="changeView('customer-transfer')">
+                                <span>📤</span>
+                                <span>Transfer</span>
+                            </button>
+                            <button id="navHistory" class="nav-item" onclick="changeView('customer-history')">
+                                <span>📄</span>
+                                <span>History</span>
+                            </button>
+                            <button id="navSettings" class="nav-item" onclick="changeView('customer-settings')">
+                                <span>⚙️</span>
+                                <span>Settings</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            'customer-transfer': `
+                <div class="transfer-container">
+                    <div class="page-header">
+                        <button class="back-btn" onclick="changeView('customer-home')">←</button>
+                        <h1>Money Transfer</h1>
+                    </div>
+                    <div class="page-body">
+                        <div class="card">
+                            <h3>Transfer Method</h3>
+                            <button class="method-btn selected" onclick="selectTransferMethod('ghipss')" id="ghipssMethod">
+                                <p>GhIPSS Transfer</p>
+                                <p>To other banks in Ghana</p>
+                            </button>
+                            <button class="method-btn" onclick="selectTransferMethod('arb')" id="arbMethod">
+                                <p>Akuapem Account</p>
+                                <p>To another Akuapem account</p>
+                            </button>
+                            <button class="method-btn" onclick="selectTransferMethod('mobile')" id="mobileMethod">
+                                <p>Mobile Money</p>
+                                <p>To mobile wallets</p>
+                            </button>
+                        </div>
+                        <div class="card">
+                            <h3>Transfer Details</h3>
+                            <div id="transferForm">
+                                <!-- Form will be dynamically updated here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-footer">
+                        <button class="btn-primary" onclick="processTransfer()" id="transferBtn">Continue</button>
+                    </div>
+                </div>
+            `,
+
+            'customer-history': `
+                <div class="history-container">
+                    <div class="page-header">
+                        <button class="back-btn" onclick="changeView('customer-home')">←</button>
+                        <h1>History</h1>
+                    </div>
+                    <div class="page-body">
+                        <div class="card">
+                            <div class="settings-warning" role="status" aria-live="polite">
+                                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Important:</strong> Amounts transferred cannot be reversed immediately. Please double-check recipient details and the amount before confirming any transfer.
+                                </div>
+                            </div>
+
+                            <div class="emergency-contact" aria-label="Emergency WhatsApp contact">
+                                <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                                <div>
+                                    <div style="font-weight:600; margin-bottom:2px;">Emergency WhatsApp</div>
+                                    <a href="#" onclick="openWhatsApp('233260360263'); return false;">+233 260 360 263</a>
+                                </div>
+                            </div>
+
+                            <h3>Recent Transactions</h3>
+                            <div id="historyList">
+                                <p style="color:var(--gray-color);">No transactions to show yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            'customer-settings': `
+                <div class="settings-container">
+                    <div class="page-header">
+                        <button class="back-btn" onclick="changeView('customer-home')">←</button>
+                        <h1>Settings</h1>
+                    </div>
+                    <div class="page-body">
+                        <div class="card">
+                            <h3>Display</h3>
+                            <!-- Theme toggle removed as requested -->
+
+                            <div>
+                                <label style="font-weight:600; display:block; margin-bottom:8px;">Color Palette</label>
+                                <div class="color-palette">
+                                    <div class="color-swatch swatch-blue" id="colorBlue" title="Blue palette" onclick="setColorTheme('blue')" role="button" aria-label="Blue color theme"></div>
+                                    <div class="color-swatch swatch-green" id="colorGreen" title="Green palette" onclick="setColorTheme('green')" role="button" aria-label="Green color theme"></div>
+                                </div>
+                            </div>
+
+                            <h3>Account</h3>
+                            <div style="display:flex; gap:12px; align-items:center;">
+                                <button class="btn-danger" onclick="handleLogout()">Log Out</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            'customer-bills': `
+                <div class="bills-container">
+                    <div class="page-header">
+                        <button class="back-btn" onclick="changeView('customer-home')">←</button>
+                        <h1>Pay Bills</h1>
+                    </div>
+                    <div class="page-body" id="billsContent">
+                        <div class="bills-grid">
+                            <!-- ECG -->
+                            <div class="bill-card" onclick="initiateBillPayment('ECG', 'Electricity', 'account')">
+                                <div class="bill-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">⚡</div>
+                                <p style="font-weight: 600; color: #1f2937; margin-bottom: 0.25rem;">ECG</p>
+                                <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 0.75rem;">Electricity</p>
+                                <a href="https://play.google.com/store/apps/details?id=com.ecg.mobileapp" 
+                                   target="_blank" 
+                                   class="app-link-btn"
+                                   onclick="event.stopPropagation();">
+                                    📱 ECG App
+                                </a>
+                            </div>
+                            
+                            <!-- GWCL -->
+                            <div class="bill-card" onclick="initiateBillPayment('GWCL', 'Water', 'account')">
+                                <div class="bill-icon" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">💧</div>
+                                <p style="font-weight: 600; color: #1f2937; margin-bottom: 0.25rem;">GWCL</p>
+                                <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 0.75rem;">Water Company</p>
+                                <a href="https://play.google.com/store/apps/details?id=com.gwcl.mobileapp" 
+                                   target="_blank" 
+                                   class="app-link-btn"
+                                   onclick="event.stopPropagation();">
+                                    📱 GWCL App
+                                </a>
+                            </div>
+                            
+                            <!-- MTN -->
+                            <div class="bill-card" onclick="initiateBillPayment('MTN', 'Airtime', 'mobile')">
+                                <div class="bill-icon" style="background: linear-gradient(135deg, #f0b429, #e69c00);">📱</div>
+                                <p style="font-weight: 600; color: #1f2937; margin-bottom: 0.25rem;">MTN</p>
+                                <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 0.75rem;">Mobile & Data</p>
+                                <a href="https://play.google.com/store/apps/details?id=com.mtn.gh.mymtn" 
+                                   target="_blank" 
+                                   class="app-link-btn"
+                                   onclick="event.stopPropagation();">
+                                    📱 MyMTN App
+                                </a>
+                            </div>
+                            
+                            <!-- Telecel -->
+                            <div class="bill-card" onclick="initiateBillPayment('Telecel', 'Airtime', 'mobile')">
+                                <div class="bill-icon" style="background: linear-gradient(135deg, #e61875, #b3005c);">📱</div>
+                                <p style="font-weight: 600; color: #1f2937; margin-bottom: 0.25rem;">Telecel</p>
+                                <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 0.75rem;">Mobile & Data</p>
+                                <a href="https://play.google.com/store/apps/details?id=com.telecel.gh.telecelcash" 
+                                   target="_blank" 
+                                   class="app-link-btn"
+                                   onclick="event.stopPropagation();">
+                                    📱 Telecel Cash
+                                </a>
+                            </div>
+                            
+                            <!-- AirtelTigo -->
+                            <div class="bill-card" onclick="initiateBillPayment('AirtelTigo', 'Airtime', 'mobile')">
+                                <div class="bill-icon" style="background: linear-gradient(135deg, #ed1c24, #b7151c);">📱</div>
+                                <p style="font-weight: 600; color: #1f2937; margin-bottom: 0.25rem;">AirtelTigo</p>
+                                <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 0.75rem;">Mobile & Data</p>
+                                <a href="https://play.google.com/store/apps/details?id=com.airteltigo.tigocash" 
+                                   target="_blank" 
+                                   class="app-link-btn"
+                                   onclick="event.stopPropagation();">
+                                    📱 Tigo Cash
+                                </a>
+                            </div>
+                            
+                            <!-- DSTV -->
+                            <div class="bill-card" onclick="initiateBillPayment('DStv', 'Cable TV', 'account')">
+                                <div class="bill-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">📺</div>
+                                <p style="font-weight: 600; color: #1f2937; margin-bottom: 0.25rem;">DSTV</p>
+                                <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 0.75rem;">Satellite TV</p>
+                                <a href="https://play.google.com/store/apps/details?id=za.co.multichoice.dstvmobile" 
+                                   target="_blank" 
+                                   class="app-link-btn"
+                                   onclick="event.stopPropagation();">
+                                    📱 DSTV App
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            'customer-loans': `
+                <div class="transfer-container">
+                    <div class="page-header">
+                        <button class="back-btn" onclick="changeView('customer-home')">←</button>
+                        <h1>Loan Services</h1>
+                    </div>
+                    <div class="page-body">
+                        <div class="card">
+                            <h3>Available Loan Products</h3>
+                            <p style="color: #4b5563; margin-bottom: 1rem;">Explore our range of loan products tailored for your needs</p>
+                            <button class="method-btn">
+                                <p>Personal Loan</p>
+                                <p>For personal needs, up to GH₵ 50,000</p>
+                            </button>
+                            <button class="method-btn">
+                                <p>Business Loan</p>
+                                <p>For business expansion, up to GH₵ 200,000</p>
+                            </button>
+                            <button class="method-btn">
+                                <p>Agricultural Loan</p>
+                                <p>For farming activities, up to GH₵ 100,000</p>
+                            </button>
+                        </div>
+                        <div class="card">
+                            <h3>Quick Application</h3>
+                            <div class="form-group">
+                                <label class="form-label">Loan Type</label>
+                                <select class="form-select">
+                                    <option>Select loan type</option>
+                                    <option>Personal Loan</option>
+                                    <option>Business Loan</option>
+                                    <option>Agricultural Loan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Amount (GH₵)</label>
+                                <input type="number" class="form-input" placeholder="Enter desired amount">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Purpose</label>
+                                <textarea class="form-input" placeholder="Briefly describe the purpose of the loan" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-footer">
+                        <button class="btn-primary" id="applyLoanBtn" onclick="submitLoanRequest()">Apply for Loan</button>
+                    </div>
+                </div>
+            `,
+
+            'staff-dashboard': `
+                <div class="staff-container">
+                    <div class="sidebar">
+                        <h1>AKUAPEM STAFF PORTAL</h1>
+                        <nav class="nav-menu">
+                            <button class="nav-menu-btn active">
+                                <span>🏠</span>
+                                <span>Dashboard</span>
+                            </button>
+                            <button class="nav-menu-btn" onclick="changeView('staff-customers')">
+                                <span>👥</span>
+                                <span>Customers</span>
+                            </button>
+                            <button class="nav-menu-btn" onclick="changeView('staff-loans')">
+                                <span>💳</span>
+                                <span>Loan Processing</span>
+                            </button>
+                            <button class="nav-menu-btn">
+                                <span>📄</span>
+                                <span>Transactions</span>
+                            </button>
+                            <button class="nav-menu-btn">
+                                <span>📊</span>
+                                <span>Reports</span>
+                            </button>
+                            <button class="nav-menu-btn">
+                                <span>⚙️</span>
+                                <span>Settings</span>
+                            </button>
+                        </nav>
+                    </div>
+                    <div class="staff-main">
+                        <div class="staff-header">
+                            <div class="search-bar">
+                                <span>🔍</span>
+                                <input type="text" class="search-input" placeholder="Search customers, accounts, transactions...">
+                            </div>
+                            <div class="user-info">
+                                <span>🔔</span>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <div class="avatar">JD</div>
+                                    <span style="color: #374151; font-weight: 500;">John Doe</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="staff-content">
+                            <h2>Dashboard Overview</h2>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <p>Total Customers</p>
+                                    <h3>15,234</h3>
+                                    <p class="change">+12% from last month</p>
+                                </div>
+                                <div class="stat-card">
+                                    <p>Active Loans</p>
+                                    <h3>3,421</h3>
+                                    <p class="change">+8% from last month</p>
+                                </div>
+                                <div class="stat-card">
+                                    <p>Today Transactions</p>
+                                    <h3>1,892</h3>
+                                    <p class="change">+15% from last month</p>
+                                </div>
+                                <div class="stat-card">
+                                    <p>Pending Approvals</p>
+                                    <h3>47</h3>
+                                    <p class="change">-5% from last month</p>
+                                </div>
+                            </div>
+                            <div class="content-grid">
+                                <div class="content-card">
+                                    <h3>Recent Customer Registrations</h3>
+                                    <div class="transaction-item">
+                                        <div>
+                                            <p class="transaction-desc">Kwame Mensah</p>
+                                            <p class="transaction-date">1234567890</p>
+                                        </div>
+                                        <p class="transaction-date">Dec 13, 2024</p>
+                                    </div>
+                                    <div class="transaction-item">
+                                        <div>
+                                            <p class="transaction-desc">Ama Owusu</p>
+                                            <p class="transaction-date">1234567891</p>
+                                        </div>
+                                        <p class="transaction-date">Dec 13, 2024</p>
+                                    </div>
+                                    <div class="transaction-item">
+                                        <div>
+                                            <p class="transaction-desc">Kofi Asante</p>
+                                            <p class="transaction-date">1234567892</p>
+                                        </div>
+                                        <p class="transaction-date">Dec 12, 2024</p>
+                                    </div>
+                                </div>
+                                <div class="content-card">
+                                    <h3>Pending Loan Applications</h3>
+                                    <div class="transaction-item">
+                                        <div>
+                                            <p class="transaction-desc">Yaw Boateng</p>
+                                            <p class="transaction-date">Agricultural Loan</p>
+                                        </div>
+                                        <a href="#" class="action-link">Review</a>
+                                    </div>
+                                    <div class="transaction-item">
+                                        <div>
+                                            <p class="transaction-desc">Abena Frimpong</p>
+                                            <p class="transaction-date">Micro Loan</p>
+                                        </div>
+                                        <a href="#" class="action-link">Review</a>
+                                    </div>
+                                    <div class="transaction-item">
+                                        <div>
+                                            <p class="transaction-desc">Kwesi Darko</p>
+                                            <p class="transaction-date">Business Loan</p>
+                                        </div>
+                                        <a href="#" class="action-link">Review</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            'staff-customers': `
+                <div class="staff-container">
+                    <div class="sidebar">
+                        <h1>AKUAPEM STAFF PORTAL</h1>
+                        <nav class="nav-menu">
+                            <button class="nav-menu-btn" onclick="changeView('staff-dashboard')">
+                                <span>🏠</span>
+                                <span>Dashboard</span>
+                            </button>
+                            <button class="nav-menu-btn active">
+                                <span>👥</span>
+                                <span>Customers</span>
+                            </button>
+                            <button class="nav-menu-btn" onclick="changeView('staff-loans')">
+                                <span>💳</span>
+                                <span>Loan Processing</span>
+                            </button>
+                            <button class="nav-menu-btn">
+                                <span>📄</span>
+                                <span>Transactions</span>
+                            </button>
+                            <button class="nav-menu-btn">
+                                <span>📊</span>
+                                <span>Reports</span>
+                            </button>
+                            <button class="nav-menu-btn">
+                                <span>⚙️</span>
+                                <span>Settings</span>
+                            </button>
+                        </nav>
+                    </div>
+                    <div class="staff-main">
+                        <div class="staff-header">
+                            <h2 style="font-size: 1.25rem; font-weight: bold; color: #1f2937;">Customer Management</h2>
+                            <button class="btn-primary">+ New Customer</button>
+                        </div>
+                        <div class="staff-content">
+                            <div class="table-container">
+                                <div class="table-header">
+                                    <div class="table-filters">
+                                        <input type="text" placeholder="Search by name, account, phone...">
+                                        <select>
+                                            <option>All Status</option>
+                                            <option>Active</option>
+                                            <option>Inactive</option>
+                                        </select>
+                                        <select>
+                                            <option>All Types</option>
+                                            <option>Savings</option>
+                                            <option>Current</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Account Type</th>
+                                            <th>Status</th>
+                                            <th>Registered</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="staffCustomersList">
+                                        <tr><td colspan="6" style="text-align:center; color:var(--gray-color);">No registered customers yet.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            'staff-loans': `
+                <div class="staff-container">
+                    <div class="sidebar">
+                        <h1>AKUAPEM STAFF PORTAL</h1>
+                        <nav class="nav-menu">
+                            <button class="nav-menu-btn" onclick="changeView('staff-dashboard')">
+                                <span>🏠</span>
+                                <span>Dashboard</span>
+                            </button>
+                            <button class="nav-menu-btn" onclick="changeView('staff-customers')">
+                                <span>👥</span>
+                                <span>Customers</span>
+                            </button>
+                            <button class="nav-menu-btn active">
+                                <span>💳</span>
+                                <span>Loan Processing</span>
+                            </button>
+                            <button class="nav-menu-btn">
+                                <span>📄</span>
+                                <span>Transactions</span>
+                            </button>
+                            <button class="nav-menu-btn">
+                                <span>📊</span>
+                                <span>Reports</span>
+                            </button>
+                            <button class="nav-menu-btn">
+                                <span>⚙️</span>
+                                <span>Settings</span>
+                            </button>
+                        </nav>
+                    </div>
+                    <div class="staff-main">
+                        <div class="staff-header">
+                            <h2 style="font-size: 1.25rem; font-weight: bold; color: #1f2937;">Loan Processing</h2>
+                        </div>
+                        <div class="staff-content">
+                            <div class="card" style="display:flex; gap:12px;">
+                                <div style="flex:1; min-width:260px;">
+                                    <h3>Pending Loan Applications</h3>
+                                    <div id="staffLoanList">
+                                        <p style="color:var(--gray-color);">No pending applications.</p>
+                                    </div>
+                                </div>
+                                <div style="flex:1; min-width:300px; border-left:1px solid #eef2f6; padding-left:12px;">
+                                    <h3>Application Details</h3>
+                                    <div id="staffLoanDetail">
+                                        <p style="color:var(--gray-color);">Select an application to view details.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        // Registration steps
+        const registrationSteps = {
+            1: `
+                <div class="progress-bar">
+                    <div class="progress-steps">
+                        <div class="step active" id="regStep1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Personal Info</div>
+                        </div>
+                        <div class="step" id="regStep2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Security</div>
+                        </div>
+                        <div class="step" id="regStep3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Verification</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-step active" id="step1Form">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                        <h2 style="margin:0; color: var(--deep-blue);">Personal Information</h2>
+                        <button class="btn-outline" id="toggleOptionalBtn" onclick="toggleOptionalDetails()" style="font-size:0.9rem; padding:0.4rem 0.6rem;">More details ▼</button>
+                    </div>
+
+                    <div class="registration-scroll" id="step1Scroll">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="regFirstName" class="form-control" placeholder="Enter first name" required>
+                                </div>
+                                <div class="error-message" id="firstNameError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="regLastName" class="form-control" placeholder="Enter last name" required>
+                                </div>
+                                <div class="error-message" id="lastNameError"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="regEmail" class="form-control" placeholder="Enter email address" required>
+                            </div>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="regPhone" class="form-control" placeholder="0241234567" pattern="[0-9]{10}" maxlength="10" required>
+                            </div>
+                            <div class="error-message" id="phoneError"></div>
+                            <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">Enter 10-digit Ghanaian mobile number</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" id="regDOB" class="form-input" required max="${new Date().toISOString().split('T')[0]}">
+                            <div class="error-message" id="dobError"></div>
+                        </div>
+
+                        <div class="optional-details" id="optionalDetails">
+                            <h3 style="margin-top:0.5rem; margin-bottom:0.75rem; color:#374151;">Additional Details (optional)</h3>
+
+                            <div class="form-group">
+                                <label class="form-label">Address Line 1</label>
+                                <input type="text" id="regAddress1" class="form-input" placeholder="Street, P.O. Box, etc.">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Address Line 2</label>
+                                <input type="text" id="regAddress2" class="form-input" placeholder="City, Region">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">ID / Passport No.</label>
+                                    <input type="text" id="regIdNumber" class="form-input" placeholder="National ID or passport">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Occupation</label>
+                                    <input type="text" id="regOccupation" class="form-input" placeholder="Occupation">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="margin-top: 1rem;">
+                        <button class="btn-outline" onclick="changeView('customer-login')" style="flex: 1;">
+                            <i class="fas fa-arrow-left"></i> Back to Login
+                        </button>
+                        <button class="btn-primary" onclick="nextRegistrationStep()" style="flex: 2;">
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `,
+
+            2: `
+                <div class="progress-bar">
+                    <div class="progress-steps">
+                        <div class="step completed" id="regStep1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Personal Info</div>
+                        </div>
+                        <div class="step active" id="regStep2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Security</div>
+                        </div>
+                        <div class="step" id="regStep3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Verification</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-step active" id="step2Form">
+                    <h2 style="margin-bottom: 1.5rem; color: var(--deep-blue);">Account Security</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Create Password</label>
+                        <div class="password-wrapper">
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="regPassword" class="form-control password-field" placeholder="Create strong password" required oninput="checkPasswordStrength()">
+                            </div>
+                            <button class="password-toggle" onclick="toggleRegPassword()">👁️</button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Password strength: Weak</div>
+                        </div>
+                        <div class="error-message" id="passwordError"></div>
+                        <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.5rem;">Must be at least 8 characters with letters and numbers</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="regConfirmPassword" class="form-control password-field" placeholder="Re-enter password" required>
+                            </div>
+                            <button class="password-toggle" onclick="toggleRegConfirmPassword()">👁️</button>
+                        </div>
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Security Question</label>
+                        <select id="securityQuestion" class="form-input" required>
+                            <option value="">-- Select a security question --</option>
+                            <option value="mother_maiden">What is your mother's maiden name?</option>
+                            <option value="pet_name">What was your first pet's name?</option>
+                            <option value="birth_city">In what city were you born?</option>
+                            <option value="school_name">What was the name of your primary school?</option>
+                            <option value="first_car">What was your first car's model?</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Security Answer</label>
+                        <input type="text" id="securityAnswer" class="form-input" placeholder="Enter your answer" required>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <label for="agreeTerms">
+                            I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and 
+                            <a href="#" onclick="showPrivacy()">Privacy Policy</a>.
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="marketingOptIn">
+                        <label for="marketingOptIn">
+                            I would like to receive updates and promotional offers.
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions" style="margin-top: 2rem;">
+                        <button class="btn-outline" onclick="prevRegistrationStep()" style="flex: 1;">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn-primary" onclick="nextRegistrationStep()" style="flex: 2;">
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `,
+
+            3: `
+                <div class="progress-bar">
+                    <div class="progress-steps">
+                        <div class="step completed" id="regStep1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Personal Info</div>
+                        </div>
+                        <div class="step completed" id="regStep2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Security</div>
+                        </div>
+                        <div class="step active" id="regStep3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Verification</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-step active" id="step3Form">
+                    <div class="success-container">
+                        <div class="success-icon">
+                            <i class="fas fa-envelope-circle-check"></i>
+                        </div>
+                        
+                        <h3 class="success-title">Verify Your Email</h3>
+                        
+                        <p class="success-message">
+                            We've sent a 6-digit verification code to <strong id="userEmail"></strong>.
+                            Enter the code below to verify your account.
+                        </p>
+                        
+                        <div class="otp-container">
+                            <input type="text" class="otp-input" maxlength="1" data-index="0" oninput="moveToNext(this)" onkeydown="handleOtpKeyDown(event, 0)">
+                            <input type="text" class="otp-input" maxlength="1" data-index="1" oninput="moveToNext(this)" onkeydown="handleOtpKeyDown(event, 1)">
+                            <input type="text" class="otp-input" maxlength="1" data-index="2" oninput="moveToNext(this)" onkeydown="handleOtpKeyDown(event, 2)">
+                            <input type="text" class="otp-input" maxlength="1" data-index="3" oninput="moveToNext(this)" onkeydown="handleOtpKeyDown(event, 3)">
+                            <input type="text" class="otp-input" maxlength="1" data-index="4" oninput="moveToNext(this)" onkeydown="handleOtpKeyDown(event, 4)">
+                            <input type="text" class="otp-input" maxlength="1" data-index="5" oninput="moveToNext(this)" onkeydown="handleOtpKeyDown(event, 5)">
+                        </div>
+                        
+                        <div class="otp-timer" id="otpTimer">
+                            Code expires in: <span id="timerDisplay">02:00</span>
+                        </div>
+                        
+                        <div class="verification-options">
+                            <h4>Didn't receive the code?</h4>
+                            <div class="option-buttons">
+                                <button class="btn-outline" onclick="resendVerificationCode()">
+                                    <i class="fas fa-redo"></i> Resend Code
+                                </button>
+                                <button class="btn-outline" onclick="changeEmail()">
+                                    <i class="fas fa-edit"></i> Change Email
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions" style="margin-top: 2rem;">
+                            <button class="btn-outline" onclick="prevRegistrationStep()" style="flex: 1;">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button class="btn-primary" onclick="verifyOTP()" style="flex: 2;">
+                                <i class="fas fa-check-circle"></i> Verify & Complete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            4: `
+                <div class="progress-bar">
+                    <div class="progress-steps">
+                        <div class="step completed" id="regStep1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Personal Info</div>
+                        </div>
+                        <div class="step completed" id="regStep2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Security</div>
+                        </div>
+                        <div class="step completed" id="regStep3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Verification</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-step active" id="step4Form">
+                    <div class="success-container">
+                        <div class="success-icon" style="color: #10b981;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        
+                        <h3 class="success-title">Registration Successful!</h3>
+                        
+                        <p class="success-message">
+                            Congratulations! Your account has been created successfully.
+                            Your account number will be generated and sent to your email within 24 hours.
+                        </p>
+                        
+                        <div style="background: #f0f9ff; border: 1px solid #0ea5e9; border-radius: 0.5rem; padding: 1rem; margin: 2rem 0;">
+                            <p style="color: #0369a1; font-size: 0.875rem; margin-bottom: 0.5rem;">
+                                <strong>What's Next?</strong>
+                            </p>
+                            <ul style="color: #0369a1; font-size: 0.875rem; padding-left: 1rem;">
+                                <li>Check your email for your account number</li>
+                                <li>Visit any Akuapem Rural Bank branch to activate your account</li>
+                                <li>Bring your ID for verification</li>
+                                <li>Make your initial deposit to activate digital banking</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="form-actions" style="margin-top: 2rem;">
+                            <button class="btn-primary" onclick="goToLogin()" style="flex: 1;">
+                                <i class="fas fa-sign-in-alt"></i> Go to Login
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        // Transfer Variables
+        let selectedTransferMethod = 'ghipss';
+        let selectedMobileNetwork = 'mtn';
+        let transferData = {
+            account: '',
+            bank: '',
+            amount: '',
+            description: '',
+            mobileNumber: '',
+            network: ''
+        };
+
+        // Registration Functions
+        function loadRegistrationStep(step) {
+            const content = document.getElementById('registrationContent');
+            if (content && registrationSteps[step]) {
+                content.innerHTML = registrationSteps[step];
+                
+                // Update user email in verification step
+                if (step === 3) {
+                    const email = localStorage.getItem('registration_email');
+                    if (email) {
+                        document.getElementById('userEmail').textContent = email;
+                        startOTPTimer();
+                    }
+                }
+
+                // If we're showing step 1, attach scroll handler to reveal optional details
+                if (step === 1) {
+                    const scrollEl = document.getElementById('step1Scroll');
+                    if (scrollEl) {
+                        scrollEl.onscroll = function () {
+                            // expand optional details when user scrolls near the bottom
+                            const nearBottom = (scrollEl.scrollTop + scrollEl.clientHeight) >= (scrollEl.scrollHeight - 24);
+                            if (nearBottom) {
+                                scrollEl.classList.add('show-optional');
+                            } else {
+                                scrollEl.classList.remove('show-optional');
+                            }
+                        };
+                        // trigger initial state
+                        const initialNearBottom = (scrollEl.scrollTop + scrollEl.clientHeight) >= (scrollEl.scrollHeight - 24);
+                        if (initialNearBottom) scrollEl.classList.add('show-optional');
+                    }
+                } else {
+                    const s = document.getElementById('step1Scroll');
+                    if (s) s.onscroll = null;
+                }
+
+                // attach toggle button handler (in case element exists)
+                const toggleBtn = document.getElementById('toggleOptionalBtn');
+                if (toggleBtn) {
+                    toggleBtn.onclick = toggleOptionalDetails;
+                }
+            }
+        }
+
+        function toggleOptionalDetails() {
+            const scrollEl = document.getElementById('step1Scroll');
+            const btn = document.getElementById('toggleOptionalBtn');
+            if (!scrollEl) return;
+            const isShown = scrollEl.classList.toggle('show-optional');
+            if (btn) btn.textContent = isShown ? 'Less details ▲' : 'More details ▼';
+            // if showing, scroll to reveal the optional area
+            if (isShown) {
+                // scroll to bottom smoothly to show the optional block
+                scrollEl.scrollTo({ top: scrollEl.scrollHeight, behavior: 'smooth' });
+            }
+        }
+
+        function nextRegistrationStep() {
+            if (!validateCurrentStep()) {
+                return;
+            }
+            
+            if (registrationStep === 1) {
+                // Save step 1 data
+                const userData = {
+                    firstName: document.getElementById('regFirstName')?.value,
+                    lastName: document.getElementById('regLastName')?.value,
+                    email: document.getElementById('regEmail')?.value,
+                    phone: document.getElementById('regPhone')?.value,
+                    dob: document.getElementById('regDOB')?.value
+                };
+                localStorage.setItem('registration_data', JSON.stringify(userData));
+                localStorage.setItem('registration_email', userData.email);
+            }
+            
+            if (registrationStep === 2) {
+                // Validate and send registration data
+                if (!sendRegistrationData()) {
+                    return;
+                }
+            }
+            
+            if (registrationStep < 4) {
+                registrationStep++;
+                loadRegistrationStep(registrationStep);
+            }
+        }
+
+        function prevRegistrationStep() {
+            if (registrationStep > 1) {
+                registrationStep--;
+                loadRegistrationStep(registrationStep);
+            } else {
+                changeView('customer-login');
+            }
+        }
+
+        function validateCurrentStep() {
+            let isValid = true;
+            
+            if (registrationStep === 1) {
+                const firstName = document.getElementById('regFirstName');
+                const lastName = document.getElementById('regLastName');
+                const email = document.getElementById('regEmail');
+                const phone = document.getElementById('regPhone');
+                const dob = document.getElementById('regDOB');
+                
+                if (!firstName?.value.trim()) {
+                    alert('First name is required');
+                    isValid = false;
+                }
+                
+                if (!lastName?.value.trim()) {
+                    alert('Last name is required');
+                    isValid = false;
+                }
+                
+                if (!email?.value.trim() || !isValidEmail(email.value)) {
+                    alert('Valid email is required');
+                    isValid = false;
+                }
+                
+                if (!phone?.value.trim() || !isValidPhone(phone.value)) {
+                    alert('Valid 10-digit Ghanaian phone number is required');
+                    isValid = false;
+                }
+                
+                if (!dob?.value) {
+                    alert('Date of birth is required');
+                    isValid = false;
+                }
+                
+            } else if (registrationStep === 2) {
+                const password = document.getElementById('regPassword');
+                const confirmPassword = document.getElementById('regConfirmPassword');
+                const securityQuestion = document.getElementById('securityQuestion');
+                const securityAnswer = document.getElementById('securityAnswer');
+                const agreeTerms = document.getElementById('agreeTerms');
+                
+                if (!password?.value || password.value.length < 8) {
+                    alert('Password must be at least 8 characters');
+                    isValid = false;
+                }
+                
+                if (!confirmPassword?.value || confirmPassword.value !== password?.value) {
+                    alert('Passwords do not match');
+                    isValid = false;
+                }
+                
+                if (!securityQuestion?.value) {
+                    alert('Please select a security question');
+                    isValid = false;
+                }
+                
+                if (!securityAnswer?.value.trim()) {
+                    alert('Please provide an answer to the security question');
+                    isValid = false;
+                }
+                
+                if (!agreeTerms?.checked) {
+                    alert('You must agree to the Terms of Service and Privacy Policy');
+                    isValid = false;
+                }
+            }
+            
+            return isValid;
+        }
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function isValidPhone(phone) {
+            const re = /^[0-9]{10}$/;
+            return re.test(phone.replace(/\s/g, ''));
+        }
+
+        function sendRegistrationData() {
+            const registrationData = JSON.parse(localStorage.getItem('registration_data') || '{}');
+            const password = document.getElementById('regPassword')?.value;
+            const securityQuestion = document.getElementById('securityQuestion')?.value;
+            const securityAnswer = document.getElementById('securityAnswer')?.value;
+            const marketingOptIn = document.getElementById('marketingOptIn')?.checked;
+            
+            console.log('Registration data:', {
+                ...registrationData,
+                password: '***',
+                securityQuestion,
+                securityAnswer,
+                marketingOptIn
+            });
+            
+            alert('Registration data saved! A verification code has been sent to your email.');
+            
+            return true;
+        }
+
+        // OTP Functions
+        function startOTPTimer() {
+            clearInterval(otpTimer);
+            otpTimeLeft = 120;
+            
+            otpTimer = setInterval(() => {
+                otpTimeLeft--;
+                
+                const minutes = Math.floor(otpTimeLeft / 60);
+                const seconds = otpTimeLeft % 60;
+                const timerDisplay = document.getElementById('timerDisplay');
+                
+                if (timerDisplay) {
+                    timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+                
+                if (otpTimeLeft <= 0) {
+                    clearInterval(otpTimer);
+                    const otpInputs = document.querySelectorAll('.otp-input');
+                    otpInputs.forEach(input => {
+                        input.disabled = true;
+                        input.style.opacity = '0.5';
+                    });
+                    alert('Verification code has expired. Please request a new one.');
+                }
+            }, 1000);
+        }
+
+        function verifyOTP() {
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const otp = Array.from(otpInputs).map(input => input.value).join('');
+            
+            if (otp.length !== 6) {
+                alert('Please enter the complete 6-digit code');
+                return;
+            }
+            
+            console.log('Verifying OTP:', otp);
+            
+            if (otp.startsWith('1')) {
+                registrationStep = 4;
+                loadRegistrationStep(registrationStep);
+                clearInterval(otpTimer);
+                
+                const accountNumber = 'ARB' + Math.floor(1000000000 + Math.random() * 9000000000);
+                localStorage.setItem('generated_account', accountNumber);
+                
+                setTimeout(() => {
+                    alert(`Your account has been created successfully!\n\nAccount Number: ${accountNumber}\n\nPlease save this number and visit any branch to activate your account.`);
+                }, 500);
+            } else {
+                alert('Invalid verification code. Please try again.');
+                otpInputs.forEach(input => {
+                    input.value = '';
+                });
+                document.querySelector('.otp-input[data-index="0"]').focus();
+            }
+        }
+
+        function resendVerificationCode() {
+            clearInterval(otpTimer);
+            const otpInputs = document.querySelectorAll('.otp-input');
+            otpInputs.forEach(input => {
+                input.value = '';
+                input.disabled = false;
+                input.style.opacity = '1';
+            });
+            
+            startOTPTimer();
+            alert('A new verification code has been sent to your email.');
+            document.querySelector('.otp-input[data-index="0"]').focus();
+        }
+
+        function changeEmail() {
+            registrationStep = 1;
+            loadRegistrationStep(registrationStep);
+        }
+
+        function goToLogin() {
+            changeView('customer-login');
+            localStorage.removeItem('registration_data');
+            localStorage.removeItem('registration_email');
+            localStorage.removeItem('generated_account');
+            registrationStep = 1;
+        }
+
+        function toggleRegPassword() {
+            const passwordField = document.getElementById('regPassword');
+            if (passwordField) {
+                passwordField.type = passwordField.type === 'password' ? 'text' : 'password';
+            }
+        }
+
+        function toggleRegConfirmPassword() {
+            const confirmField = document.getElementById('regConfirmPassword');
+            if (confirmField) {
+                confirmField.type = confirmField.type === 'password' ? 'text' : 'password';
+            }
+        }
+
+        function showTerms() {
+            alert('Terms of Service:\n\n1. You must be 18+ to register\n2. Provide accurate information\n3. Keep your credentials secure\n4. Follow all banking regulations\n\nFull terms available at akuapembank.com/terms');
+        }
+
+        function showPrivacy() {
+            alert('Privacy Policy:\n\n1. We protect your personal data\n2. We use encryption for security\n3. We comply with data protection laws\n4. We never share your data without consent\n\nFull policy at akuapembank.com/privacy');
+        }
+
+        function showForgotPassword() {
+            alert('Password Recovery:\n\n1. Visit any Akuapem Rural Bank branch\n2. Bring valid ID for verification\n3. Staff will assist with password reset\n4. You can also call our helpline: 0302-XXXXXX');
+        }
+
+        // Transfer Method Selection
+        function selectTransferMethod(method) {
+            selectedTransferMethod = method;
+            
+            document.querySelectorAll('.method-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            const methodBtn = document.getElementById(method + 'Method');
+            if (methodBtn) {
+                methodBtn.classList.add('selected');
+            }
+            
+            updateTransferForm();
+        }
+
+        function updateTransferForm() {
+            const formContainer = document.getElementById('transferForm');
+            if (!formContainer) return;
+            
+            let formHTML = '';
+            
+            switch(selectedTransferMethod) {
+                case 'ghipss':
+                    formHTML = `
+                        <div class="form-group">
+                            <label class="form-label">Recipient Account Number</label>
+                            <input type="text" id="transferAccount" class="form-input" placeholder="Enter account number" maxlength="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Bank</label>
+                            <select id="transferBank" class="form-select">
+                                <option value="">-- Select Bank --</option>
+                                <option value="gt">GT Bank</option>
+                                <option value="gcb">GCB Bank</option>
+                                <option value="ecobank">Ecobank</option>
+                                <option value="absa">Absa Bank</option>
+                                <option value="zenith">Zenith Bank</option>
+                                <option value="stanbic">Stanbic Bank</option>
+                                <option value="fidelity">Fidelity Bank</option>
+                                <option value="ubag">UBA Ghana</option>
+                                <option value="adb">Agricultural Development Bank</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Amount (GH₵)</label>
+                            <input type="number" id="transferAmount" class="form-input" placeholder="0.00" min="0.01" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Description (Optional)</label>
+                            <input type="text" id="transferDescription" class="form-input" placeholder="e.g., Payment for services">
+                        </div>
+                        <div class="form-group">
+                            <div id="transferBankNote" style="margin-top:8px; color:var(--gray-color); font-size:0.9rem;"></div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'arb':
+                    formHTML = `
+                        <div class="form-group">
+                            <label class="form-label">Recipient Akuapem Account Number</label>
+                            <input type="text" id="transferAccount" class="form-input" placeholder="Enter ARB account number" maxlength="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Amount (GH₵)</label>
+                            <input type="number" id="transferAmount" class="form-input" placeholder="0.00" min="0.01" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Description (Optional)</label>
+                            <input type="text" id="transferDescription" class="form-input" placeholder="e.g., Payment for services">
+                        </div>
+                    `;
+                    break;
+                    
+                case 'mobile':
+                    formHTML = `
+                        <div class="form-group">
+                            <label class="form-label">Select Network</label>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem;">
+                                <button type="button" class="network-btn selected" onclick="selectMobileNetwork('mtn')" id="mtnNetwork">
+                                    <div style="font-weight: 600; color: #f0b429;">MTN</div>
+                                </button>
+                                <button type="button" class="network-btn" onclick="selectMobileNetwork('telecel')" id="telecelNetwork">
+                                    <div style="font-weight: 600; color: #e61875;">Telecel</div>
+                                </button>
+                                <button type="button" class="network-btn" onclick="selectMobileNetwork('airteltigo')" id="airteltigoNetwork">
+                                    <div style="font-weight: 600; color: #ed1c24;">AirtelTigo</div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Mobile Number</label>
+                            <input type="tel" id="mobileNumber" class="form-input" placeholder="0241234567" maxlength="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Amount (GH₵)</label>
+                            <input type="number" id="transferAmount" class="form-input" placeholder="0.00" min="0.01" step="0.01">
+                        </div>
+                        <div style="margin-top:10px; font-size:0.9rem; color:var(--gray-color);">
+                            <em>Get the network apps:</em>
+                            <div style="margin-top:6px;">
+                                <a href="https://play.google.com/store/apps/details?id=com.mtn.gh.mymtn" target="_blank" rel="noopener" class="app-link-btn" onclick="event.stopPropagation();">📱 MyMTN App</a>
+                                &nbsp;·&nbsp;
+                                <a href="https://play.google.com/store/apps/details?id=com.airteltigo.tigocash" target="_blank" rel="noopener" class="app-link-btn" onclick="event.stopPropagation();">📱 Tigo Cash</a>
+                                &nbsp;·&nbsp;
+                                <a href="https://play.google.com/store/apps/details?id=com.telecel.gh.telecelcash" target="_blank" rel="noopener" class="app-link-btn" onclick="event.stopPropagation();">📱 Telecel Cash</a>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Description (Optional)</label>
+                            <input type="text" id="transferDescription" class="form-input" placeholder="e.g., Airtime top-up">
+                        </div>
+                    `;
+                    break;
+                default:
+                    formHTML = '<p>Please select a transfer method</p>';
+                    break;
+            }
+            
+            formContainer.innerHTML = formHTML;
+
+            // If GHIPSS form was rendered, wire up a dynamic USSD note under the bank select
+            if (selectedTransferMethod === 'ghipss') {
+                const ussdMap = {
+                    gt: 'GT Bank *712#',
+                    gcb: 'GCB Bank *422#',
+                    ecobank: 'Ecobank *326#',
+                    absa: 'Absa Bank *919#',
+                    zenith: 'Zenith Bank *966#',
+                    stanbic: 'Stanbic Bank *909#',
+                    fidelity: 'Fidelity Bank *770#',
+                    ubag: 'UBA Ghana *919#',
+                    adb: 'ADB *560#'
+                };
+
+                const bankSelect = document.getElementById('transferBank');
+                const noteEl = document.getElementById('transferBankNote');
+
+                function updateBankNote() {
+                    if (!noteEl) return;
+                    const val = bankSelect?.value;
+                    if (!val) {
+                        // show examples for all banks in italic
+                        const examples = Object.values(ussdMap).map(s => `<em>${s}</em>`).join(', ');
+                        noteEl.innerHTML = `Examples: ${examples}.`;
+                    } else {
+                        const code = ussdMap[val] || '—';
+                        noteEl.innerHTML = `USSD code for selected bank: <em>${code}</em> — you may dial this on your phone.`;
+                    }
+                }
+
+                if (bankSelect && noteEl) {
+                    bankSelect.addEventListener('change', updateBankNote);
+                    // initialize note
+                    updateBankNote();
+                }
+            }
+        }
+
+        function selectMobileNetwork(network) {
+            selectedMobileNetwork = network;
+            
+            document.querySelectorAll('.network-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            const networkBtn = document.getElementById(network + 'Network');
+            if (networkBtn) {
+                networkBtn.classList.add('selected');
+            }
+        }
+
+        async function processTransfer() {
+            let isValid = true;
+            let errorMessage = '';
+            
+            switch(selectedTransferMethod) {
+                case 'ghipss':
+                    const account = document.getElementById('transferAccount')?.value;
+                    const bank = document.getElementById('transferBank')?.value;
+                    const amount = document.getElementById('transferAmount')?.value;
+                    
+                    if (!account || account.length < 10) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid account number (minimum 10 digits)';
+                    } else if (!bank) {
+                        isValid = false;
+                        errorMessage = 'Please select a bank';
+                    } else if (!amount || parseFloat(amount) <= 0) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid amount';
+                    } else {
+                        transferData = {
+                            account: account,
+                            bank: bank,
+                            amount: parseFloat(amount),
+                            description: document.getElementById('transferDescription')?.value || '',
+                            method: 'ghipss'
+                        };
+                    }
+                    break;
+                    
+                case 'arb':
+                    const arbAccount = document.getElementById('transferAccount')?.value;
+                    const arbAmount = document.getElementById('transferAmount')?.value;
+                    
+                    if (!arbAccount || arbAccount.length < 10) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid ARB account number';
+                    } else if (!arbAmount || parseFloat(arbAmount) <= 0) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid amount';
+                    } else {
+                        transferData = {
+                            account: arbAccount,
+                            amount: parseFloat(arbAmount),
+                            description: document.getElementById('transferDescription')?.value || '',
+                            method: 'arb'
+                        };
+                    }
+                    break;
+                case 'mobile':
+                    const mobileNumber = document.getElementById('mobileNumber')?.value;
+                    const mobileAmount = document.getElementById('transferAmount')?.value;
+                    
+                    if (!mobileNumber || mobileNumber.length !== 10) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid 10-digit mobile number';
+                    } else if (!mobileAmount || parseFloat(mobileAmount) <= 0) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid amount';
+                    } else if (!selectedMobileNetwork) {
+                        isValid = false;
+                        errorMessage = 'Please select a mobile network';
+                    } else {
+                        transferData = {
+                            mobileNumber: mobileNumber,
+                            network: selectedMobileNetwork,
+                            amount: parseFloat(mobileAmount),
+                            description: document.getElementById('transferDescription')?.value || '',
+                            method: 'mobile'
+                        };
+                    }
+                    break;
+            }
+            
+            if (!isValid) {
+                alert(errorMessage);
+                return;
+            }
+            
+            const result = await processTransferAPI();
+            
+            if (result && result.success) {
+                showTransferConfirmation(result);
+            }
+        }
+
+        async function processTransferAPI() {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const reference = 'TRF-' + Date.now().toString().slice(-8);
+                    const confirmationCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+                    
+                    const response = {
+                        success: true,
+                        reference: reference,
+                        confirmationCode: confirmationCode,
+                        timestamp: new Date().toISOString(),
+                        data: transferData
+                    };
+                    
+                    resolve(response);
+                }, 1000);
+            });
+        }
+
+        function showTransferConfirmation(result) {
+            let confirmationMessage = '';
+            
+            switch(selectedTransferMethod) {
+                case 'ghipss':
+                    const bankNames = {
+                        'gt': 'GT Bank',
+                        'gcb': 'GCB Bank',
+                        'ecobank': 'Ecobank',
+                        'absa': 'Absa Bank',
+                        'zenith': 'Zenith Bank',
+                        'stanbic': 'Stanbic Bank',
+                        'fidelity': 'Fidelity Bank',
+                        'ubag': 'UBA Ghana',
+                        'adb': 'ADB'
+                    };
+                    
+                    confirmationMessage = `
+                        ✅ Transfer Initiated Successfully!
+                        
+                        Reference: ${result.reference}
+                        Account: ${transferData.account}
+                        Bank: ${bankNames[transferData.bank] || transferData.bank}
+                        Amount: GH₵ ${transferData.amount.toFixed(2)}
+                        Description: ${transferData.description || 'N/A'}
+                    `;
+                    break;
+                    
+                case 'arb':
+                    confirmationMessage = `
+                        ✅ ARB Transfer Initiated Successfully!
+                        
+                        Reference: ${result.reference}
+                        Account: ${transferData.account}
+                        Amount: GH₵ ${transferData.amount.toFixed(2)}
+                        Description: ${transferData.description || 'N/A'}
+                    `;
+                    break;
+                    
+                case 'mobile':
+                    const networkNames = {
+                        'mtn': 'MTN Mobile Money',
+                        'telecel': 'Telecel Cash',
+                        'airteltigo': 'AirtelTigo Money'
+                    };
+                    
+                    confirmationMessage = `
+                        ✅ Mobile Money Transfer Initiated!
+                        
+                        Reference: ${result.reference}
+                        Mobile: ${transferData.mobileNumber}
+                        Network: ${networkNames[transferData.network]}
+                        Amount: GH₵ ${transferData.amount.toFixed(2)}
+                        Description: ${transferData.description || 'N/A'}
+                    `;
+                    break;
+            }
+            
+            alert(confirmationMessage);
+            
+            setTimeout(() => {
+                changeView('customer-home');
+            }, 2000);
+        }
+
+        // Bill Payment Functions
+        let currentBillPayment = null;
+
+        function initiateBillPayment(billType, billName, inputType) {
+            currentBillPayment = {
+                type: billType,
+                name: billName,
+                inputType: inputType
+            };
+
+            const label = inputType === 'mobile' ? 'Mobile Number' : 'Account Number';
+            const placeholder = inputType === 'mobile' ? '0241234567' : 'Enter account number';
+
+            const formHTML = `
+                <div class="bill-payment-form">
+                    <h3>${billName} - ${billType}</h3>
+                    <div class="form-group">
+                        <label class="form-label">${label}</label>
+                        <input type="text" id="billAccountInput" class="form-input" placeholder="${placeholder}" maxlength="${inputType === 'mobile' ? '10' : '20'}">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Amount (GH₵)</label>
+                        <input type="number" id="billAmountInput" class="form-input" placeholder="0.00" step="0.01" min="0.01">
+                    </div>
+                    <div class="payment-gateway-info">
+                        <p><strong>Payment Gateway:</strong> ${getPaymentGateway(billType)}</p>
+                        <p>After entering your details, you will be redirected to the payment gateway to complete the transaction.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button class="btn-secondary" onclick="cancelBillPayment()" style="flex: 1;">Cancel</button>
+                        <button class="btn-primary" onclick="proceedToPaymentGateway()" style="flex: 1;">Proceed to Payment</button>
+                    </div>
+                </div>
+            `;
+
+            const content = document.getElementById('billsContent');
+            if (content) {
+                content.innerHTML = formHTML;
+            }
+        }
+
+        function getPaymentGateway(billType) {
+            const gateways = {
+                'ECG': 'ECG Payment Gateway (ecg.com.gh)',
+                'GWCL': 'GWCL Payment Gateway (gwcl.com.gh)',
+                'MTN': 'MTN Mobile Money',
+                'Telecel': 'Telecel Cash',
+                'AirtelTigo': 'AirtelTigo Money',
+                'DStv': 'DStv Payment Gateway (dstv.com)'
+            };
+            return gateways[billType] || 'Payment Gateway';
+        }
+
+        function proceedToPaymentGateway() {
+            const accountInput = document.getElementById('billAccountInput');
+            const amountInput = document.getElementById('billAmountInput');
+
+            if (!accountInput || !accountInput.value.trim()) {
+                alert(`Please enter ${currentBillPayment.inputType === 'mobile' ? 'mobile number' : 'account number'}`);
+                return;
+            }
+
+            if (!amountInput || !amountInput.value || parseFloat(amountInput.value) <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+
+            const accountNumber = accountInput.value.trim();
+            const amount = parseFloat(amountInput.value);
+
+            const paymentData = {
+                bill_type: currentBillPayment.type,
+                biller_account: accountNumber,
+                amount: amount,
+                biller_name: currentBillPayment.name
+            };
+
+            const confirmationCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+            
+            sessionStorage.setItem('pendingPayment', JSON.stringify({
+                bill_type: currentBillPayment.type,
+                biller_account: accountNumber,
+                amount: amount,
+                confirmation_code: confirmationCode
+            }));
+
+            showPaymentRedirect(confirmationCode);
+        }
+
+        function showPaymentRedirect(confirmationCode) {
+            const redirectHTML = `
+                <div class="bill-payment-form">
+                    <h3>Redirecting to Payment Gateway</h3>
+                    <div class="payment-gateway-info">
+                        <p><strong>Confirmation Code:</strong></p>
+                        <div class="confirmation-code-input">${confirmationCode}</div>
+                        <p style="text-align: center; margin-top: 1rem;">Keep this code safe. You'll need it to confirm your payment.</p>
+                    </div>
+                    <div style="text-align: center; margin: 1.5rem 0;">
+                        <p style="margin-bottom: 1rem;">You will be redirected to:</p>
+                        <p style="font-weight: 600; color: var(--sea-blue);">${getPaymentGateway(currentBillPayment.type)}</p>
+                    </div>
+                    <button class="gateway-redirect-btn" onclick="showConfirmationForm()">
+                        Continue to Payment Gateway →
+                    </button>
+                </div>
+            `;
+
+            const content = document.getElementById('billsContent');
+            if (content) {
+                content.innerHTML = redirectHTML;
+            }
+        }
+
+        function showConfirmationForm() {
+            const pendingPayment = JSON.parse(sessionStorage.getItem('pendingPayment') || '{}');
+            
+            if (!pendingPayment.bill_type) {
+                alert('No pending payment found. Please start a new payment.');
+                return;
+            }
+
+            const confirmHTML = `
+                <div class="bill-payment-form">
+                    <h3>Confirm Payment</h3>
+                    <div class="payment-gateway-info">
+                        <p><strong>Payment Details:</strong></p>
+                        <p>Bill Type: ${currentBillPayment.name} (${currentBillPayment.type})</p>
+                        <p>Account: ${pendingPayment.biller_account}</p>
+                        <p>Amount: GH₵ ${pendingPayment.amount.toFixed(2)}</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Enter Confirmation Code from Payment Gateway</label>
+                        <input type="text" id="confirmationCodeInput" class="form-input" placeholder="Enter confirmation code" maxlength="10" style="text-align: center; font-size: 1.25rem; letter-spacing: 0.25rem;">
+                        <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.5rem;">
+                            Your confirmation code: <strong>${pendingPayment.confirmation_code}</strong>
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button class="btn-secondary" onclick="cancelBillPayment()" style="flex: 1;">Cancel</button>
+                        <button class="btn-primary" onclick="confirmBillPayment()" style="flex: 1;">Confirm Payment</button>
+                    </div>
+                </div>
+            `;
+
+            const content = document.getElementById('billsContent');
+            if (content) {
+                content.innerHTML = confirmHTML;
+            }
+        }
+
+        function confirmBillPayment() {
+            const codeInput = document.getElementById('confirmationCodeInput');
+            if (!codeInput || !codeInput.value.trim()) {
+                alert('Please enter the confirmation code');
+                return;
+            }
+
+            const pendingPayment = JSON.parse(sessionStorage.getItem('pendingPayment') || '{}');
+            
+            if (!pendingPayment.bill_type) {
+                alert('Payment session expired. Please start a new payment.');
+                return;
+            }
+
+            const receipt = {
+                reference_number: 'BILL-' + Date.now().toString().slice(-8),
+                bill_type: pendingPayment.bill_type,
+                biller_account: pendingPayment.biller_account,
+                amount: pendingPayment.amount,
+                transaction_date: new Date().toISOString(),
+                status: 'completed',
+                receipt_code: Math.random().toString(36).substring(2, 10).toUpperCase(),
+                new_balance: 12450.00 - pendingPayment.amount
+            };
+
+            showReceipt(receipt);
+            sessionStorage.removeItem('pendingPayment');
+        }
+
+        function showReceipt(receipt) {
+            const receiptHTML = `
+                <div class="bill-payment-form">
+                    <div class="receipt-container">
+                        <div class="receipt-header">
+                            <h2>AKUAPEM RURAL BANK</h2>
+                            <p>Payment Receipt</p>
+                        </div>
+                        <div class="receipt-details">
+                            <div class="receipt-row">
+                                <span>Transaction Date:</span>
+                                <span>${new Date(receipt.transaction_date).toLocaleString()}</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Reference Number:</span>
+                                <span>${receipt.reference_number}</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Bill Type:</span>
+                                <span>${receipt.bill_type}</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Account Number:</span>
+                                <span>${receipt.biller_account}</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Amount Paid:</span>
+                                <span>GH₵ ${parseFloat(receipt.amount).toFixed(2)}</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Status:</span>
+                                <span style="color: #059669; font-weight: 600;">${receipt.status.toUpperCase()}</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span>New Balance:</span>
+                                <span>GH₵ ${parseFloat(receipt.new_balance).toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <div class="receipt-code">
+                            <h4>Receipt Code</h4>
+                            <div class="code">${receipt.receipt_code}</div>
+                            <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.5rem;">
+                                Save this code for your records
+                            </p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button class="btn-secondary" onclick="printReceipt()" style="flex: 1;">Print Receipt</button>
+                        <button class="btn-primary" onclick="finishBillPayment()" style="flex: 1;">Done</button>
+                    </div>
+                </div>
+            `;
+
+            const content = document.getElementById('billsContent');
+            if (content) {
+                content.innerHTML = receiptHTML;
+            }
+        }
+
+        function printReceipt() {
+            window.print();
+        }
+
+        function finishBillPayment() {
+            changeView('customer-home');
+        }
+
+        function cancelBillPayment() {
+            sessionStorage.removeItem('pendingPayment');
+            changeView('customer-bills');
+        }
+
+        // Main View Management
+        function changeView(view) {
+            currentView = view;
+            const container = document.getElementById('viewContainer');
+            const selector = document.getElementById('viewSelector');
+            
+            selector.value = view;
+            
+            if (view.startsWith('customer')) {
+                container.className = 'view-container customer-view';
+            } else {
+                container.className = 'view-container staff-view';
+            }
+            
+            container.innerHTML = views[view];
+
+            // Update bottom navigation active state if present
+            try {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                if (view === 'customer-home') document.getElementById('navHome')?.classList.add('active');
+                else if (view === 'customer-transfer') document.getElementById('navTransfer')?.classList.add('active');
+                else if (view === 'customer-history') document.getElementById('navHistory')?.classList.add('active');
+                else if (view === 'customer-settings') document.getElementById('navSettings')?.classList.add('active');
+            } catch (e) {
+                // ignore
+            }
+            
+            // Initialize registration if needed
+            if (view === 'customer-register') {
+                // initialize the blended registration view
+                setTimeout(() => {
+                    if (typeof initRegisterView === 'function') initRegisterView();
+                }, 100);
+            }
+            
+            // Initialize transfer form if needed
+            if (view === 'customer-transfer') {
+                selectedTransferMethod = 'ghipss';
+                transferData = {
+                    account: '',
+                    bank: '',
+                    amount: '',
+                    description: '',
+                    mobileNumber: '',
+                    network: ''
+                };
+                
+                setTimeout(() => {
+                    updateTransferForm();
+                }, 100);
+            }
+
+            // If staff loans view, render current loan requests
+            if (view === 'staff-loans') {
+                setTimeout(() => { if (typeof renderStaffLoans === 'function') renderStaffLoans(); }, 50);
+            }
+
+            // If staff-customers view, render registered customers
+            if (view === 'staff-customers') {
+                setTimeout(() => { if (typeof renderStaffCustomers === 'function') renderStaffCustomers(); }, 50);
+            }
+
+            // If customer loans view, attach apply button behavior (ensure fields are accessible)
+            if (view === 'customer-loans') {
+                setTimeout(() => {
+                    const btn = document.getElementById('applyLoanBtn');
+                    if (btn) btn.onclick = submitLoanRequest;
+                }, 50);
+            }
+        }
+
+        function togglePassword() {
+            showPassword = !showPassword;
+            const input = document.getElementById('loginPassword');
+            if (input) {
+                input.type = showPassword ? 'text' : 'password';
+            }
+        }
+
+        function handleLogin() {
+            const identifier = document.getElementById('loginIdentifier')?.value;
+            const password = document.getElementById('loginPassword')?.value;
+
+            if (!identifier || !password) {
+                alert('Please enter account number/phone and password');
+                return;
+            }
+
+            // Demo login
+            alert('Login successful!');
+            changeView('customer-home');
+        }
+
+        // Initialize
+        document.getElementById('viewSelector').addEventListener('change', (e) => {
+            changeView(e.target.value);
+        });
+
+        // Registration initializer moved here
+        function initRegisterView() {
+            const API_BASE_URL = (typeof API_BASE !== 'undefined') ? API_BASE : 'api/';
+            const steps = document.querySelectorAll('#viewContainer .register-form .step');
+            const stepForms = document.querySelectorAll('#viewContainer .form-step');
+            let currentStep = 1;
+
+            function showError(id, msg){ const el = document.getElementById(id); if(el){ el.textContent = msg; el.style.display='block'; const input = el.previousElementSibling?.querySelector('input'); if(input) input.classList.add('error'); } }
+            function clearErrors(){ document.querySelectorAll('#viewContainer .register-form .error-message').forEach(el=>{el.style.display='none'; el.previousElementSibling?.querySelector('input')?.classList?.remove('error');}); }
+            function isValidEmail(email){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+            function isValidPhone(phone){ return /^\+233[0-9]{9}$/.test(phone.replace(/\s/g,'')); }
+
+            window.reg_checkPasswordStrength = function(){ const password = document.getElementById('password')?.value||''; const fill = document.getElementById('strengthFill'); const text = document.getElementById('strengthText'); let strength=0; if(password.length>=8) strength+=25; if(password.length>=12) strength+=25; if(/[A-Z]/.test(password)) strength+=25; if(/[0-9]/.test(password)) strength+=25; strength=Math.min(strength,100); if(fill) fill.style.width = strength + '%'; if(text) text.textContent = (strength<30? 'Password strength: Weak' : strength<70? 'Password strength: Fair' : 'Password strength: Strong'); };
+
+            window.reg_nextStep = function(){ clearErrors(); if(currentStep===1){ if(!validateStep1()) return; } if(currentStep<3){ stepForms[currentStep-1].classList.remove('active'); steps[currentStep-1].classList.remove('active'); currentStep++; stepForms[currentStep-1].classList.add('active'); steps[currentStep-1].classList.add('active'); for(let i=0;i<currentStep-1;i++) steps[i].classList.add('completed'); } };
+            window.reg_prevStep = function(){ if(currentStep>1){ stepForms[currentStep-1].classList.remove('active'); steps[currentStep-1].classList.remove('active'); currentStep--; stepForms[currentStep-1].classList.add('active'); steps[currentStep-1].classList.add('active'); steps[currentStep].classList.remove('completed'); } };
+
+            function validateStep1(){ let valid=true; clearErrors(); const firstName=document.getElementById('firstName')?.value?.trim(); if(!firstName){ showError('firstNameError','First name is required'); valid=false; } const lastName=document.getElementById('lastName')?.value?.trim(); if(!lastName){ showError('lastNameError','Last name is required'); valid=false; } const email=document.getElementById('email')?.value?.trim(); if(!email){ showError('emailError','Email is required'); valid=false; } else if(!isValidEmail(email)){ showError('emailError','Please enter a valid email'); valid=false; } const phone=document.getElementById('phone')?.value?.trim(); if(!phone){ showError('phoneError','Phone is required'); valid=false; } else if(!isValidPhone(phone)){ showError('phoneError','Please enter a valid Ghanaian phone like +233XXXXXXXXX'); valid=false; } return valid; }
+
+            function validateStep2(){ let valid=true; clearErrors(); const password=document.getElementById('password')?.value||''; if(!password){ showError('passwordError','Password is required'); valid=false; } else if(password.length<8){ showError('passwordError','Password must be at least 8 characters'); valid=false; } else if(!/(?=.*[A-Z])(?=.*\d)/.test(password)){ showError('passwordError','Include one uppercase letter and one number'); valid=false; } const confirm=document.getElementById('confirmPassword')?.value||''; if(!confirm){ showError('confirmPasswordError','Please confirm password'); valid=false; } else if(password!==confirm){ showError('confirmPasswordError','Passwords do not match'); valid=false; } if(!document.getElementById('agreeTerms')?.checked){ alert('You must agree to the Terms and Privacy'); valid=false; } return valid; }
+
+            const form = document.getElementById('registerForm');
+            if(form){ form.addEventListener('submit', async function(e){ e.preventDefault(); if(!validateStep2()) return; const btn = document.getElementById('registerBtn'); const orig = btn.innerHTML; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...'; btn.disabled = true; const payload = { email: document.getElementById('email')?.value?.trim(), password: document.getElementById('password')?.value, first_name: document.getElementById('firstName')?.value?.trim(), last_name: document.getElementById('lastName')?.value?.trim(), phone: document.getElementById('phone')?.value?.trim().replace(/\s/g,''), agree_to_terms: document.getElementById('agreeTerms')?.checked, marketing_opt_in: document.getElementById('marketingOptIn')?.checked }; try{ const res = await fetch((API_BASE_URL||'') + 'auth.php?action=register', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) }); const data = await res.json(); const success = (res.ok && data.success) || data.success === true; if(success){ localStorage.setItem('pending_registration', JSON.stringify({ email: payload.email, name: payload.first_name + ' ' + payload.last_name })); addRegisteredCustomer(payload); localStorage.setItem('user_name', payload.first_name + ' ' + payload.last_name); localStorage.setItem('user_account', 'ACCT-' + Date.now()); setTimeout(()=>{ changeView('customer-home'); }, 500); } else { const vmsg = document.getElementById('verificationMessage'); if(vmsg){ vmsg.style.display='block'; vmsg.className='verification-message error'; vmsg.textContent = data.message || data.detail || 'Registration failed'; } btn.innerHTML = orig; btn.disabled = false; } }catch(err){ console.error('reg error', err); localStorage.setItem('pending_registration', JSON.stringify({ email: payload.email, name: payload.first_name + ' ' + payload.last_name })); addRegisteredCustomer(payload); localStorage.setItem('user_name', payload.first_name + ' ' + payload.last_name); localStorage.setItem('user_account', 'ACCT-' + Date.now()); setTimeout(()=>{ changeView('customer-home'); }, 500); } }); }
+
+            // Auto-submit on valid passwords in step 2: when password + confirm (and terms) are valid, submit automatically
+            (function(){
+                let _reg_autoSubmit = false;
+                function tryAutoVerifyPassword(){
+                    if(_reg_autoSubmit) return;
+                    try{
+                        if(validateStep2()){
+                            _reg_autoSubmit = true;
+                            setTimeout(()=>{ if(form) form.requestSubmit(); }, 180);
+                        }
+                    }catch(e){ /* ignore */ }
+                }
+
+                ['password','confirmPassword','agreeTerms'].forEach(id=>{
+                    const el = document.getElementById(id);
+                    if(!el) return;
+                    el.addEventListener('input', ()=>{ _reg_autoSubmit = false; });
+                    el.addEventListener('blur', tryAutoVerifyPassword);
+                    el.addEventListener('change', tryAutoVerifyPassword);
+                });
+            })();
+
+            window.reg_resendVerificationEmail = async function(){ const pending = JSON.parse(localStorage.getItem('pending_registration')||'{}'); if(!pending.email){ alert('No pending registration'); return; } try{ await fetch((API_BASE_URL||'') + 'auth.php?action=resend_verification', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ email: pending.email }) }); alert('Verification email resent'); }catch(e){ alert('Error resending verification'); } };
+            window.reg_changeEmail = function(){ while(currentStep>1) reg_prevStep(); steps.forEach((s,i)=>{ if(i>0) s.classList.remove('completed'); }); };
+
+            const emailInput = document.getElementById('email');
+            if (emailInput) {
+                emailInput.addEventListener('blur', async function () {
+                    const email = this.value.trim();
+                    if (email && isValidEmail(email)) {
+                        try {
+                            const resp = await fetch((API_BASE_URL || '') + 'auth.php?action=check_email', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ email })
+                            });
+                            const j = await resp.json();
+                            if (resp.ok && j.exists) {
+                                if (j.verified) {
+                                    alert('Email already registered. Please sign in.');
+                                } else {
+                                    alert('Email registered but not verified. Please check your inbox.');
+                                }
+                            }
+                        } catch (e) {
+                            /* ignore */
+                        }
+                    }
+                });
+            }
+
+            // If user opts-in to marketing, reveal optional details in the personal-info area
+            const marketingCheckbox = document.getElementById('marketingOptIn');
+            if (marketingCheckbox) {
+                marketingCheckbox.addEventListener('change', function(){
+                    const regScroll = document.getElementById('registerScroll');
+                    const optional = document.getElementById('optionalDetails');
+                    if (this.checked) {
+                        if (regScroll) regScroll.classList.add('show-optional');
+                        if (optional) optional.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    } else {
+                        if (regScroll) regScroll.classList.remove('show-optional');
+                    }
+                });
+            }
+
+            // Auto-advance: when all required personal-info fields are valid, move to Security step
+            let _reg_autoAdvanced = false;
+            function tryAutoAdvance() {
+                if (_reg_autoAdvanced) return;
+                try {
+                    if (validateStep1()) {
+                        _reg_autoAdvanced = true;
+                        setTimeout(() => { if (_reg_autoAdvanced) reg_nextStep(); }, 250);
+                    }
+                } catch (e) {
+                    // ignore validation errors here
+                }
+            }
+
+            ['firstName','lastName','email','phone'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('input', () => { _reg_autoAdvanced = false; });
+                el.addEventListener('blur', tryAutoAdvance);
+            });
+
+            const regScroll = document.getElementById('registerScroll');
+            const scrollHint = document.getElementById('scrollHint');
+            if (regScroll && scrollHint) {
+                function updateScrollHint() {
+                    if (regScroll.scrollHeight > regScroll.clientHeight + 8) {
+                        scrollHint.classList.remove('hidden');
+                    } else {
+                        scrollHint.classList.add('hidden');
+                    }
+                }
+
+                regScroll.addEventListener('scroll', function () {
+                    const nearBottom = (regScroll.scrollTop + regScroll.clientHeight) >= (regScroll.scrollHeight - 16);
+                    if (nearBottom) {
+                        scrollHint.classList.add('hidden');
+                    } else {
+                        scrollHint.classList.remove('hidden');
+                    }
+                });
+
+                setTimeout(updateScrollHint, 120);
+                window.addEventListener('resize', updateScrollHint);
+            }
+
+            // scroll-to-bottom helper exposed globally for the hint link
+            window.reg_scrollToBottom = function() {
+                const s = document.getElementById('registerScroll');
+                if (!s) return;
+                s.scrollTo({ top: s.scrollHeight, behavior: 'smooth' });
+            };
+
+            // scroll-to-top helper and review details
+            window.reg_scrollToTop = function() {
+                const s = document.getElementById('registerScroll');
+                if (!s) return;
+                // ensure optional details are visible when reviewing
+                s.classList.add('show-optional');
+                s.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => {
+                    const first = s.querySelector('input, select, textarea');
+                    if (first) first.focus();
+                }, 420);
+            };
+
+            window.reg_reviewDetails = function() {
+                // move back to the first step so user can review all inputs
+                try {
+                    while (typeof reg_prevStep === 'function') {
+                        // reg_prevStep will stop modifying when at step 1
+                        reg_prevStep();
+                        // small break condition: if registerScroll is at top, assume step1
+                        const s = document.getElementById('registerScroll');
+                        if (s && s.scrollTop === 0) break;
+                        // limit loop to avoid infinite loops
+                        if (!document.getElementById('step1Form')) break;
+                    }
+                } catch (e) {
+                    // ignore
+                }
+                reg_scrollToTop();
+            };
+        }
+
+        // Add Font Awesome for icons
+        const faLink = document.createElement('link');
+        faLink.rel = 'stylesheet';
+        faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+        document.head.appendChild(faLink);
+
+        // Theme toggle: persist and apply
+        function applyTheme(theme) {
+            document.body.classList.remove('dark');
+            if (theme === 'dark') document.body.classList.add('dark');
+            localStorage.setItem('theme', theme);
+            const toggle = document.getElementById('themeToggle');
+            if (toggle) toggle.textContent = theme === 'dark' ? 'Switch to Light' : 'Switch to Dark';
+        }
+
+        function toggleTheme() {
+            const current = localStorage.getItem('theme') || 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        // Logout handler
+        function handleLogout() {
+            // simple logout: clear localStorage and go to login
+            localStorage.removeItem('pending_registration');
+            localStorage.removeItem('theme');
+            changeView('customer-login');
+        }
+
+        // Try opening WhatsApp app, fallback to web if app not available
+        function openWhatsApp(number) {
+            try {
+                const appUrl = 'whatsapp://send?phone=' + encodeURIComponent(number);
+                const webUrl = 'https://wa.me/' + encodeURIComponent(number);
+                // Attempt to open app; if it fails the timeout will open web
+                const now = Date.now();
+                // Use a small timeout fallback
+                const timeout = setTimeout(function() {
+                    window.open(webUrl, '_blank');
+                }, 700);
+
+                // For modern browsers, set location (this will open app on mobile)
+                window.location.href = appUrl;
+
+                // Clear fallback if app opened (heuristic: navigation started)
+                setTimeout(function(){ clearTimeout(timeout); }, 800);
+            } catch (e) {
+                // final fallback
+                window.open('https://wa.me/' + number, '_blank');
+            }
+        }
+
+        // Apply saved theme on load
+        // Color theme application: swap CSS variables for palettes
+        function applyColorTheme(color) {
+            const root = document.documentElement;
+            if (color === 'green') {
+                root.style.setProperty('--deep-blue', '#004d26');
+                root.style.setProperty('--sea-blue', '#00b159');
+                root.style.setProperty('--light-blue', '#eaf8ef');
+                root.style.setProperty('--medium-blue', '#008f4a');
+                // Also update registration palette variables
+                root.style.setProperty('--primary-color', '#004d26');
+                root.style.setProperty('--secondary-color', '#00b159');
+                root.style.setProperty('--light-color', '#f3fbf6');
+                root.style.setProperty('--dark-color', '#07381f');
+            } else {
+                // default/blue
+                root.style.setProperty('--deep-blue', '#001f3f');
+                root.style.setProperty('--sea-blue', '#00a8cc');
+                root.style.setProperty('--light-blue', '#e6f3f8');
+                root.style.setProperty('--medium-blue', '#0074a6');
+                // Also restore registration palette variables for blue
+                root.style.setProperty('--primary-color', '#1a5f7a');
+                root.style.setProperty('--secondary-color', '#57cc99');
+                root.style.setProperty('--light-color', '#f8f9fa');
+                root.style.setProperty('--dark-color', '#343a40');
+            }
+            localStorage.setItem('colorTheme', color);
+            // update UI selection
+            document.getElementById('colorBlue')?.classList.toggle('selected', color === 'blue');
+            document.getElementById('colorGreen')?.classList.toggle('selected', color === 'green');
+        }
+
+        function setColorTheme(color) { applyColorTheme(color); }
+
+        (function(){ const saved = localStorage.getItem('theme') || 'light'; applyTheme(saved); const savedColor = localStorage.getItem('colorTheme') || 'blue'; applyColorTheme(savedColor); })();
+
+        // Initialize with login view
+        changeView('customer-login');
+
+        // --- Customer registration storage ---
+        function getRegisteredCustomers() {
+            try { return JSON.parse(localStorage.getItem('registeredCustomers') || '[]'); } catch(e){ return []; }
+        }
+
+        function addRegisteredCustomer(payload) {
+            const list = getRegisteredCustomers();
+            const cust = {
+                id: 'cust_' + Date.now(),
+                firstName: payload.first_name,
+                lastName: payload.last_name,
+                email: payload.email,
+                phone: payload.phone,
+                accountType: 'Savings',
+                status: 'Active',
+                registeredAt: new Date().toISOString()
+            };
+            list.unshift(cust);
+            localStorage.setItem('registeredCustomers', JSON.stringify(list));
+        }
+
+        function renderStaffCustomers() {
+            const list = getRegisteredCustomers();
+            const tbody = document.getElementById('staffCustomersList');
+            if (!tbody) return;
+            if (!list.length) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--gray-color);">No registered customers yet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            list.forEach(c => {
+                const row = document.createElement('tr');
+                const initials = (c.firstName.charAt(0) + c.lastName.charAt(0)).toUpperCase();
+                const regDate = new Date(c.registeredAt).toLocaleDateString();
+                row.innerHTML = `
+                    <td>
+                        <div style="display: flex; align-items: center;">
+                            <div class="avatar" style="margin-right: 0.75rem;">${initials}</div>
+                            <span style="font-weight: 500; color: #1f2937;">${c.firstName} ${c.lastName}</span>
+                        </div>
+                    </td>
+                    <td>${c.email}</td>
+                    <td>${c.phone}</td>
+                    <td>${c.accountType}</td>
+                    <td><span class="status-badge">${c.status}</span></td>
+                    <td>${regDate}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // --- Loan request storage and staff handlers (local mock queue) ---
+        function getLoanRequests() {
+            try { return JSON.parse(localStorage.getItem('loanRequests') || '[]'); } catch(e){ return []; }
+        }
+
+        function saveLoanRequests(list) { localStorage.setItem('loanRequests', JSON.stringify(list)); }
+
+        function submitLoanRequest() {
+            const viewRoot = document.querySelector('.page-body') || document;
+            const typeEl = viewRoot.querySelector('.form-select');
+            const amountEl = viewRoot.querySelector('input[type="number"]');
+            const purposeEl = viewRoot.querySelector('textarea');
+            const loanType = typeEl ? typeEl.value : 'Not specified';
+            const amount = amountEl ? parseFloat(amountEl.value) : 0;
+            const purpose = purposeEl ? purposeEl.value.trim() : '';
+
+            if (!loanType || loanType === 'Select loan type') { alert('Please select a loan type.'); return; }
+            if (!amount || amount <= 0) { alert('Please enter a valid amount.'); return; }
+
+            const id = 'loan_' + Date.now();
+            const req = {
+                id, loanType, amount, purpose, status: 'pending', createdAt: new Date().toISOString(), customer: {
+                    name: localStorage.getItem('user_name') || 'Guest User', account: localStorage.getItem('user_account') || ''
+                }, notes: []
+            };
+
+            const list = getLoanRequests();
+            list.unshift(req);
+            saveLoanRequests(list);
+
+            alert('Loan application submitted. It will appear in staff loan processing.');
+            // Optionally navigate to history or clear form
+            changeView('customer-history');
+        }
+
+        function renderStaffLoans() {
+            const list = getLoanRequests();
+            const container = document.getElementById('staffLoanList');
+            const detail = document.getElementById('staffLoanDetail');
+            if (!container) return;
+            if (!list.length) {
+                container.innerHTML = '<p style="color:var(--gray-color);">No pending applications.</p>';
+                detail.innerHTML = '<p style="color:var(--gray-color);">Select an application to view details.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            list.forEach(r => {
+                const card = document.createElement('div');
+                card.style.borderBottom = '1px solid #eef2f6';
+                card.style.padding = '8px 0';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <div style="font-weight:600;">${r.customer.name} — ${r.loanType}</div>
+                            <div style="font-size:0.9rem; color:#6b7280;">GH₵ ${r.amount.toLocaleString()}</div>
+                        </div>
+                        <div style="display:flex; gap:8px;"> 
+                            <button class="btn-outline" onclick="viewLoanDetail('${r.id}')">View</button>
+                            <button class="btn-success" onclick="approveLoan('${r.id}')">Approve</button>
+                            <button class="btn-danger" onclick="rejectLoan('${r.id}')">Reject</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function viewLoanDetail(id) {
+            const list = getLoanRequests();
+            const r = list.find(x => x.id === id);
+            const detail = document.getElementById('staffLoanDetail');
+            if (!r || !detail) return;
+            detail.innerHTML = `
+                <div style="margin-bottom:8px;"><strong>Applicant:</strong> ${r.customer.name}</div>
+                <div style="margin-bottom:6px;"><strong>Account:</strong> ${r.customer.account || 'N/A'}</div>
+                <div style="margin-bottom:6px;"><strong>Type:</strong> ${r.loanType}</div>
+                <div style="margin-bottom:6px;"><strong>Amount:</strong> GH₵ ${r.amount.toLocaleString()}</div>
+                <div style="margin-bottom:6px;"><strong>Purpose:</strong><div style="color:#374151; margin-top:4px;">${r.purpose || '—'}</div></div>
+                <div style="margin-bottom:8px;"><strong>Status:</strong> ${r.status}</div>
+                <div style="margin-bottom:8px;"><strong>Notes:</strong> <div style="color:#374151; margin-top:4px;">${(r.notes||[]).map(n=>`<div>- ${n}</div>`).join('') || 'None'}</div></div>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                    <button class="btn-success" onclick="approveLoan('${r.id}')">Approve</button>
+                    <button class="btn-danger" onclick="rejectLoan('${r.id}')">Reject</button>
+                    <button class="btn-secondary" onclick="promptRequestInfo('${r.id}')">Request More Info</button>
+                </div>
+            `;
+        }
+
+        function updateLoanStatus(id, updates) {
+            const list = getLoanRequests();
+            const idx = list.findIndex(x => x.id === id);
+            if (idx === -1) return alert('Application not found');
+            list[idx] = {...list[idx], ...updates};
+            saveLoanRequests(list);
+            renderStaffLoans();
+            // refresh detail if shown
+            const currentDetail = document.getElementById('staffLoanDetail');
+            if (currentDetail && currentDetail.innerHTML.includes(id)) viewLoanDetail(id);
+        }
+
+        function approveLoan(id) {
+            if (!confirm('Approve this loan application?')) return;
+            updateLoanStatus(id, {status:'approved', approvedAt: new Date().toISOString()});
+            alert('Loan approved.');
+        }
+
+        function rejectLoan(id) {
+            const reason = prompt('Optional rejection reason (leave empty to skip):');
+            updateLoanStatus(id, {status:'rejected', rejectedAt: new Date().toISOString(), notes: [...(getLoanRequests().find(x=>x.id===id).notes||[]), reason].filter(Boolean)});
+            alert('Loan rejected.');
+        }
+
+        function promptRequestInfo(id) {
+            const note = prompt('Request information from customer (instructions):');
+            if (!note) return;
+            const list = getLoanRequests();
+            const idx = list.findIndex(x => x.id === id);
+            if (idx === -1) return alert('Application not found');
+            list[idx].status = 'info_requested';
+            list[idx].notes = [...(list[idx].notes||[]), 'Info requested: ' + note];
+            saveLoanRequests(list);
+            renderStaffLoans();
+            alert('Requested more information from customer.');
+        }
+    </script>
+</body>
+</html>
